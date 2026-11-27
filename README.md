@@ -1,127 +1,200 @@
-# AI Chatbot for College Queries (CampusAssist AI)
+# CampusAssist AI — Intelligent College Query & Campus Assistant
 
-A smart, friendly, and easy-to-use college helpdesk web app.  
-Students can ask college questions in plain English, find the shortest walking path inside campus, and check their exam eligibility. Professors can log in to post notices, update answers, and teach the chatbot new questions — **no coding needed**.
-
-Everything runs **100% offline** on your own computer with zero paid API keys.
+**CampusAssist AI** is a self-contained, full-stack web application designed to automate college helpdesk queries, campus navigation, and academic policy checks. It provides a responsive Student Portal for instant assistance and a dedicated Faculty/Admin Portal for content management, notice publishing, and continuous model retraining—operating **100% offline** with no external API dependencies.
 
 ---
 
-## What This Project Can Do
+## Table of Contents
 
-- **Welcome Page (`/`):** Clean, hand-drawn notebook style home page with quick shortcuts to every feature.
-- **Student Chat (`/chat`):** Ask questions about syllabus, admissions, fees, scholarships, library, hostel, placements, or notices.
-- **Campus Map Finder:** Finds the shortest walking path between any two college buildings (for example, Main Gate to AI Lab).
-- **Exam Eligibility Checker:** Checks your attendance %, medical certificate, and fee status to tell you if you can sit for semester exams.
-- **Smart Typo Handling:** Still understands your question even if you make spelling mistakes (like *"sylabus"* instead of *"syllabus"*).
-- **AI Reasoning Panel:** Optional side panel that shows *how* the AI picked each answer and how confident it is.
-- **Professor Admin Portal (`/admin`):**
-  - Default login: **`professor`** / **`brainware123`**
-  - Post or delete college notices.
-  - See questions the chatbot could not answer, type the right answer, and retrain the AI in one click.
-  - Edit or add new FAQs and view simple usage stats.
+1. [Key Capabilities](#key-capabilities)
+2. [System Design & Architecture](#system-design--architecture)
+3. [Request Processing Workflow](#request-processing-workflow)
+4. [Repository Structure](#repository-structure)
+5. [Technology Stack](#technology-stack)
+6. [Installation & Execution](#installation--execution)
+7. [Testing & Model Evaluation](#testing--model-evaluation)
 
 ---
 
-## Project Folder Structure
+## Key Capabilities
+
+- **Interactive Landing & Student Chat Portal (`/`, `/chat`):** Allows students to ask academic, administrative, and campus questions in natural language, inspect live AI reasoning confidence, and access quick-action tools.
+- **Shortest-Path Campus Navigator:** Computes optimal walking routes across campus buildings using the **A\* Search** algorithm with Euclidean distance heuristics and benchmarks node exploration against **Breadth-First Search (BFS)**.
+- **Rule-Based Eligibility Advisor:** Evaluates semester examination eligibility using a deterministic **Forward-Chaining Rule Engine** across attendance percentage, medical documentation, and fee clearance status.
+- **Neural Intent Classification & Typo Recovery:** Combines a **TensorFlow Multi-Layer Perceptron (MLP)** with word and character n-gram TF-IDF features and **Fuzzy Logic** string/token matching to handle spelling mistakes and informal phrasing.
+- **Faculty Administration Portal (`/admin`):** Enables authorized faculty (`professor` / `brainware123` by default) to publish notices, manage FAQ intents, resolve low-confidence unanswered student queries, view usage analytics, and retrain the neural model in one click.
+
+---
+
+## System Design & Architecture
+
+The application follows a **three-tier modular architecture** separating the offline frontend interface, the FastAPI orchestration/AI service layer, and the hybrid JSON + SQLite storage layer.
+
+```mermaid
+flowchart TD
+    subgraph Client["Presentation Layer (Static HTML / CSS / JS)"]
+        LP["Landing Page (/)"]
+        SP["Student Chat Portal (/chat)"]
+        AP["Professor Admin Portal (/admin)"]
+    end
+
+    subgraph API["Application Layer (FastAPI - app.py)"]
+        AUTH["Bearer Session Auth"]
+        ROUTES["REST API Endpoints (/api/*)"]
+    end
+
+    subgraph AI["AI & Reasoning Engine (ai/)"]
+        AG["Agent Orchestrator (agent.py)"]
+        RE["Forward-Chaining Rule Engine (rule_engine.py)"]
+        NAV["A* & BFS Campus Navigator (search_engine.py)"]
+        NN["TensorFlow MLP Classifier (intent_nn.py)"]
+        UNC["Fuzzy Logic & Confidence Router (uncertainty.py)"]
+    end
+
+    subgraph Data["Persistence Layer (data/)"]
+        KB["Knowledge Base JSONs (intents, campus_graph, rules)"]
+        DB[("SQLite Database (college.db)")]
+        ART["Saved Model Artifacts (.keras & .pkl)"]
+    end
+
+    LP --> ROUTES
+    SP --> ROUTES
+    AP --> AUTH --> ROUTES
+
+    ROUTES --> AG
+    AG --> RE
+    AG --> NAV
+    AG --> NN
+    NN --> UNC
+
+    RE --> KB
+    NAV --> KB
+    NN --> ART
+    AG --> DB
+    ROUTES --> DB
+```
+
+### Core AI Component Breakdown
+
+| Component | File | Design Purpose |
+| :--- | :--- | :--- |
+| **Agent Orchestrator** | `ai/agent.py` | Coordinates input perception, deterministic tool routing (rules/navigation/notices), neural classification, and query logging. |
+| **Campus Navigator** | `ai/search_engine.py` | Models campus buildings as a weighted undirected graph (`f(n) = g(n) + h(n)`) for A\* optimal pathfinding. |
+| **Policy Rule Engine** | `ai/rule_engine.py` | Evaluates prioritized `IF-THEN` conditions over student facts and outputs a step-by-step execution trace. |
+| **Intent Classifier** | `ai/intent_nn.py` | Sequential MLP (`Input -> Dense(64, ReLU) -> Dropout(0.3) -> Dense(32, ReLU) -> Softmax`) trained on word + character TF-IDF vectors. |
+| **Uncertainty Handler** | `ai/uncertainty.py` | Fuses neural network probability (`0.65`) with fuzzy membership (`0.35`) into three tiers: `confident`, `ambiguous`, and `unknown`. |
+
+---
+
+## Request Processing Workflow
+
+1. **Input Reception:** A student submits a query through `/chat` (`POST /api/chat`).
+2. **Deterministic Routing Check:**
+   - If numeric attendance or eligibility parameters are detected, the **Policy Rule Engine** evaluates exam eligibility directly.
+   - If campus locations and navigation keywords are detected, the **Campus Navigator** computes the shortest A\* path.
+   - If notice/circular keywords are detected, the latest records are fetched from **SQLite**.
+3. **Neural + Fuzzy Classification:** All general queries are vectorized and scored by the **TensorFlow MLP** and compared against known patterns via **Fuzzy Matching**.
+4. **Confidence Thresholding & Learning Loop:**
+   - **Confident (`>= 0.58`):** Returns the verified answer and updates the live Reasoning Inspector.
+   - **Ambiguous (`0.34 – 0.57`):** Prompts the user with top matching topic suggestions.
+   - **Unknown (`< 0.34`):** Logs the query into the `unanswered_queries` table so faculty can assign an answer in `/admin` and retrain the model.
+
+---
+
+## Repository Structure
 
 ```text
 ai-chatbot-for-college-queries/
-│
-├── app.py                     # Main FastAPI web server (connects frontend & AI)
-├── requirements.txt           # Python libraries needed to run the project
-├── README.md                  # Project guide
-│
-├── ai/                        # The "brain" of the chatbot
-│   ├── agent.py               # Main controller that decides how to answer each question
-│   ├── intent_nn.py           # Neural Network (TensorFlow) that understands student questions
-│   ├── search_engine.py       # Campus Map Finder using A* and BFS shortest-path search
-│   ├── rule_engine.py         # Simple IF-THEN rules for exam eligibility checks
-│   └── uncertainty.py         # Fuzzy matching for typos & handling unsure questions
-│
-├── data/                      # College data stored in simple JSON files
-│   ├── intents.json           # Questions and answers the chatbot knows
-│   ├── campus_graph.json      # Campus buildings, locations, and walking distances
-│   ├── rules.json             # College attendance & scholarship rules
-│   └── db.py                  # SQLite database helper for notices, logs & unanswered questions
-│
-├── static/                    # Web pages (HTML, CSS, JavaScript — works offline)
-│   ├── welcome.html           # Landing / Welcome page
-│   ├── index.html             # Student Chat page
-│   ├── admin.html             # Professor Admin Dashboard
-│   ├── app.js                 # Student Chat logic
-│   ├── admin.js               # Professor Dashboard logic
-│   └── styles.css             # Hand-drawn notebook theme & animations
-│
-├── evaluation/                # Model testing & accuracy charts
-│   ├── evaluate_model.py      # Script that trains, tests, and draws accuracy graphs
-│   └── outputs/               # Saved accuracy curves, confusion matrix & report
-│
+├── app.py                     # FastAPI application entry point and REST endpoints
+├── requirements.txt           # Top-level Python package dependencies
+├── README.md                  # System documentation and setup guide
+├── ai/                        # Modular AI and reasoning engines
+│   ├── __init__.py
+│   ├── agent.py               # Central agent pipeline and routing logic
+│   ├── intent_nn.py           # TensorFlow MLP training, persistence, and inference
+│   ├── search_engine.py       # A* and BFS shortest-path campus navigation
+│   ├── rule_engine.py         # Forward-chaining eligibility rule evaluator
+│   └── uncertainty.py         # Fuzzy matching and 3-tier confidence decision logic
+├── data/                      # Structured knowledge base and SQLite persistence
+│   ├── intents.json           # FAQ intents, training patterns, and responses
+│   ├── campus_graph.json      # Campus building coordinates, edges, and aliases
+│   ├── rules.json             # Prioritized examination and scholarship policy rules
+│   └── db.py                  # SQLite initialization, auth, notices, and analytics
+├── static/                    # Offline-ready frontend interface
+│   ├── welcome.html           # Landing page with interactive feature cards
+│   ├── index.html             # Student chat portal, modals, and inspector panel
+│   ├── admin.html             # Faculty administration dashboard
+│   ├── app.js                 # Student portal client logic
+│   ├── admin.js               # Admin portal client logic
+│   └── styles.css             # Sketchbook UI styling and CSS/SVG animations
+├── evaluation/                # Offline evaluation and visualization scripts
+│   ├── evaluate_model.py      # 5-fold cross-validation and plot generator
+│   └── outputs/               # Accuracy/loss curves, confusion matrix, and report
 └── tests/
-    └── test_ai.py             # Automated tests to make sure everything works
+    └── test_ai.py             # Automated unit and API integration tests
 ```
 
 ---
 
-## How the AI Works (In Simple Words)
+## Technology Stack
 
-1. **Understands Questions (TensorFlow Neural Network):** Converts your sentence into number patterns and predicts what topic you are asking about (fees, syllabus, hostel, etc.).
-2. **Fixes Spelling Mistakes (Fuzzy Matching):** Compares your words with saved patterns so small typos still work.
-3. **Handles Unsure Questions:** If the AI is slightly unsure, it asks *"Did you mean...?"*. If it has no idea, it saves the question so a professor can teach it later.
-4. **Finds Campus Routes (A\* Search):** Looks at the campus map graph and picks the shortest path step by step.
-5. **Checks Exam Rules (IF-THEN Rules):** Checks your attendance %, medical leave, and fee payment in clear steps and explains the result.
+- **Backend Framework:** FastAPI, Uvicorn, Pydantic
+- **Machine Learning & Math:** TensorFlow / Keras, Scikit-learn (TF-IDF, Stratified K-Fold), NumPy
+- **Database:** SQLite3 (Python standard library)
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript, Inline SVG Animations (zero external CDN dependencies)
+- **Testing & Visualization:** Pytest, HTTPX, Matplotlib
 
 ---
 
-## How to Run This Project on Your Computer
+## Installation & Execution
 
-> **Requirement:** Python **3.11** or **3.12** (recommended for TensorFlow on Windows).
+> **Prerequisites:** Python **3.11** or **3.12** (recommended for TensorFlow compatibility on Windows).
 
-### 1. Download the project
+### 1. Clone the Repository
 ```bash
 git clone https://github.com/Mjlonir29/ai-chatbot-for-college-queries.git
 cd ai-chatbot-for-college-queries
 ```
 
-### 2. Create a virtual environment & install packages
-**On Windows (PowerShell):**
+### 2. Create a Virtual Environment & Install Dependencies
+**Windows (PowerShell):**
 ```powershell
 py -3.12 -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-**On Mac / Linux:**
+**macOS / Linux:**
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 3. Start the web app
+### 3. Run the Application Server
 ```bash
 uvicorn app:app --reload
 ```
 
-### 4. Open in your browser
-- **Welcome Page:** `http://127.0.0.1:8000`
-- **Student Chat:** `http://127.0.0.1:8000/chat`
-- **Professor Portal:** `http://127.0.0.1:8000/admin` (Username: `professor`, Password: `brainware123`)
+### 4. Access the Portals
+- **Landing Page:** `http://127.0.0.1:8000`
+- **Student Chat Portal:** `http://127.0.0.1:8000/chat`
+- **Professor Admin Portal:** `http://127.0.0.1:8000/admin` (Default credentials: `professor` / `brainware123`, configurable via `ADMIN_USERNAME` and `ADMIN_PASSWORD` environment variables)
 
 ---
 
-## Run Tests & Generate Accuracy Graphs
+## Testing & Model Evaluation
 
-Run the automated tests:
+Execute the automated integration test suite:
 ```bash
 pytest -v
 ```
 
-Generate fresh training accuracy graphs and the confusion matrix:
+Run 5-fold stratified cross-validation and regenerate evaluation artifacts:
 ```bash
 python evaluation/evaluate_model.py
 ```
 
-### Model Training & Evaluation Charts
-![Training Curves](evaluation/outputs/training_curves.png)
-![Confusion Matrix](evaluation/outputs/confusion_matrix.png)
+### Evaluation Artifacts
+![Training Accuracy and Loss Curves](evaluation/outputs/training_curves.png)
+![5-Fold Cross-Validation Confusion Matrix](evaluation/outputs/confusion_matrix.png)
