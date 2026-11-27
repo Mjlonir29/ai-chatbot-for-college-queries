@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professor Admin Portal — CampusAssist AI</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">PA</div>
+      <div>
+        <div class="brand-title-wrap">
+          <div class="brand-title">Professor & Department Admin Portal</div>
+          <svg class="sketch-underline" viewBox="0 0 260 10" preserveAspectRatio="none">
+            <path d="M2 6 Q 65 1, 130 6 T 258 5" />
+          </svg>
+        </div>
+        <div class="brand-sub">Manage FAQs, Publish Notices, Resolve Student Queries & Retrain AI</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn" href="/">Home</a>
+      <a class="btn" href="/chat">Student Chat</a>
+      <button id="retrain-btn" class="btn btn-accent" style="display:none;" type="button">Retrain AI Model</button>
+      <button id="logout-btn" class="btn btn-danger" style="display:none;" type="button">Logout</button>
+    </div>
+  </header>
+
+  <!-- Login View -->
+  <section class="login-card" id="login-view">
+    <h2 style="margin-bottom:6px;">Professor Sign In</h2>
+    <p style="font-size:13px;color:#475569;margin-bottom:16px;">
+      Demo credentials: <code>professor</code> / <code>brainware123</code>
+    </p>
+    <form id="login-form">
+      <div class="form-group">
+        <label for="login-user">Username</label>
+        <input class="form-control" id="login-user" type="text" value="professor" required />
+      </div>
+      <div class="form-group">
+        <label for="login-pass">Password</label>
+        <input class="form-control" id="login-pass" type="password" value="brainware123" required />
+      </div>
+      <div id="login-error" style="color:#b91c1c;font-size:12px;margin-bottom:10px;"></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" type="submit">Sign In to Admin Portal</button>
+    </form>
+  </section>
+
+  <!-- Dashboard View -->
+  <main class="admin-container" id="dashboard-view" style="display:none;">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Student Queries</div>
+        <div class="kpi-value" id="kpi-total">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Pending Unanswered</div>
+        <div class="kpi-value" id="kpi-pending" style="color:#b45309;">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Avg AI Confidence</div>
+        <div class="kpi-value" id="kpi-conf">0%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">TensorFlow MLP Accuracy</div>
+        <div class="kpi-value" id="kpi-acc" style="color:#15803d;">0%</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="unanswered">Unanswered Inbox ("Teach Bot")</button>
+      <button class="tab-btn" data-tab="intents">FAQ Knowledge Base</button>
+      <button class="tab-btn" data-tab="notices">Notice Board</button>
+      <button class="tab-btn" data-tab="analytics">Analytics & Logs</button>
+    </div>
+
+    <!-- Tab 1: Unanswered Inbox -->
+    <section class="card tab-pane" id="tab-unanswered">
+      <h3 style="margin-bottom:6px;">Unanswered Student Questions</h3>
+      <p style="font-size:13px;color:#475569;margin-bottom:14px;">
+        Questions below the AI confidence threshold are automatically saved here so faculty can teach the chatbot in one click.
+      </p>
+      <div id="unanswered-list"></div>
+    </section>
+
+    <!-- Tab 2: FAQ Knowledge Base -->
+    <section class="card tab-pane" id="tab-intents" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h3>Manage College FAQs & Intents</h3>
+          <p style="font-size:13px;color:#475569;">Add or edit topics, then click "Retrain AI Model" to update the TensorFlow classifier.</p>
+        </div>
+      </div>
+
+      <form id="intent-form" class="card" style="background:#f8fafc;box-shadow:none;">
+        <h4 style="margin-bottom:10px;">Add or Update Intent</h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-group">
+            <label for="intent-tag">Intent Tag (e.g. wifi_access)</label>
+            <input class="form-control" id="intent-tag" required />
+          </div>
+          <div class="form-group">
+            <label for="intent-cat">Category</label>
+            <input class="form-control" id="intent-cat" value="Academics" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="intent-patterns">Sample Student Questions (one per line)</label>
+          <textarea class="form-control" id="intent-patterns" rows="3" placeholder="how to connect to campus wifi&#10;student wifi password" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="intent-response">Official College Answer</label>
+          <textarea class="form-control" id="intent-response" rows="3" required></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Save FAQ Entry</button>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Intent Tag</th>
+              <th>Category</th>
+              <th>Sample Patterns</th>
+              <th>Answer Preview</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="intents-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab 3: Notices -->
+    <section class="card tab-pane" id="tab-notices" style="display:none;">
+      <h3 style="margin-bottom:10px;">Publish College Notice</h3>
+      <form id="notice-form" style="margin-bottom:18px;">
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;">
+          <div class="form-group">
+            <label for="notice-title">Notice Title</label>
+            <input class="form-control" id="notice-title" required />
+          </div>
+          <div class="form-group">
+            <label for="notice-cat">Category</label>
+            <select class="form-control" id="notice-cat">
+              <option>Academics</option>
+              <option>Examinations</option>
+              <option>Placements</option>
+              <option>Administration</option>
+              <option>Events</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="notice-content">Notice Content</label>
+          <textarea class="form-control" id="notice-content" rows="2" required></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Publish Notice</button>
+      </form>
+
+      <div id="admin-notices-list"></div>
+    </section>
+
+    <!-- Tab 4: Analytics -->
+    <section class="card tab-pane" id="tab-analytics" style="display:none;">
+      <h3 style="margin-bottom:10px;">Top Student Topics & Recent Logs</h3>
+      <div id="top-intents-box" style="margin-bottom:16px;"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Student Query</th>
+              <th>Intent</th>
+              <th>Confidence</th>
+              <th>Tier</th>
+              <th>AI Engine</th>
+            </tr>
+          </thead>
+          <tbody id="logs-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/admin.js"></script>
+</body>
+</html>

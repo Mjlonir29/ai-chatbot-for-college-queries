@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusAssist AI — Sketchbook College Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Subtle Hand-Drawn Floating Doodles -->
+  <div class="doodle-bg" aria-hidden="true">
+    <svg class="doodle-float d1" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <path d="M32 8 L37 24 L54 24 L40 34 L45 50 L32 40 L19 50 L24 34 L10 24 L27 24 Z"/>
+    </svg>
+    <svg class="doodle-float d2" width="72" height="72" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <circle cx="16" cy="18" r="6"/><circle cx="48" cy="18" r="6"/><circle cx="32" cy="48" r="6"/>
+      <path d="M22 18 L42 18 M19 23 L29 43 M45 23 L35 43"/>
+    </svg>
+    <svg class="doodle-float d3" width="68" height="68" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <path d="M8 26 L32 14 L56 26 L32 38 Z"/>
+      <path d="M18 32 V46 C18 46 25 52 32 52 C39 52 46 46 46 46 V32"/>
+      <path d="M54 28 V44"/>
+    </svg>
+    <svg class="doodle-float d4" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <path d="M10 34 L52 14 L40 50 L30 36 Z"/>
+      <path d="M52 14 L30 36"/>
+    </svg>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" title="Handcrafted AI Notebook">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"/>
+          <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title-wrap">
+          <div class="brand-title" id="college-title">CampusAssist AI — Brainware University</div>
+          <svg class="sketch-underline" viewBox="0 0 260 10" preserveAspectRatio="none">
+            <path d="M2 6 Q 65 1, 130 6 T 258 5" />
+          </svg>
+        </div>
+        <div class="brand-sub">Smart Campus Assistant • Admissions, Academics, Navigation & Helpdesk</div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <a class="btn" href="/">Home</a>
+      <button id="toggle-inspector" class="toggle-pill active" type="button">
+        <span>AI Under the Hood:</span>
+        <strong id="inspector-state">ON</strong>
+      </button>
+      <a class="btn btn-primary" href="/admin">Professor Portal</a>
+    </div>
+  </header>
+
+  <main class="app-shell" id="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="panel">
+      <div class="panel-header">
+        <span>Sketchbook Tools</span>
+        <span class="badge badge-warn">Tools</span>
+      </div>
+      <div class="panel-body">
+        <div class="section-label">Interactive AI Tools</div>
+        <button class="tool-btn" id="open-eligibility-btn" type="button">
+          <strong>Exam Eligibility Checker</strong>
+          <span>Rule-Based Attendance & Fee Check</span>
+        </button>
+        <button class="tool-btn" id="open-navigator-btn" type="button">
+          <strong>Campus Pathfinder</strong>
+          <span>A* Shortest Campus Route</span>
+        </button>
+
+        <div class="section-label">Quick Queries</div>
+        <div class="chip-grid" id="quick-chips">
+          <button class="chip" data-q="What is the semester 5 AI syllabus?">Sem V AI Syllabus</button>
+          <button class="chip" data-q="What are the exam rules and minimum attendance?">Exam Rules</button>
+          <button class="chip" data-q="Tell me about fee structure and payment">Fee Structure</button>
+          <button class="chip" data-q="How to take admission in BTech CSE?">Admissions</button>
+          <button class="chip" data-q="What scholarships are available?">Scholarships</button>
+          <button class="chip" data-q="How to reach AI lab from main gate?">Route: Gate -> AI Lab</button>
+          <button class="chip" data-q="My attendance is 68% with medical certificate">Test 68% + Medical</button>
+          <button class="chip" data-q="What are the library timings and rules?">Library</button>
+          <button class="chip" data-q="Is hostel and bus transport available?">Hostel & Bus</button>
+          <button class="chip" data-q="How are CSE placements and internships?">Placements</button>
+          <button class="chip" data-q="Show latest college notices">Latest Notices</button>
+        </div>
+
+        <div class="section-label">Pinned Notice Board</div>
+        <div id="sidebar-notices">Loading notices...</div>
+      </div>
+    </aside>
+
+    <!-- Center Chat Area -->
+    <section class="panel">
+      <div class="panel-header">
+        <span>Student Notebook Chat</span>
+        <span class="badge badge-green" id="model-badge">AI Model Ready</span>
+      </div>
+
+      <div class="chat-messages" id="chat-messages"></div>
+
+      <form class="chat-input-bar" id="chat-form">
+        <input
+          id="chat-input"
+          type="text"
+          placeholder="Scribble a question about syllabus, exams, fees, attendance, or directions..."
+          autocomplete="off"
+          required
+        />
+        <button class="btn btn-primary" type="submit">Ask AI</button>
+      </form>
+    </section>
+
+    <!-- Right AI Inspector Panel -->
+    <aside class="panel inspector-panel">
+      <div class="panel-header">
+        <span>AI Reasoning Inspector</span>
+        <span class="badge badge-blue">Live Pipeline</span>
+      </div>
+      <div class="panel-body" id="inspector-body">
+        <div class="trace-card">
+          <h4>Live Reasoning Notebook</h4>
+          <p>Ask any question in the chat. Watch how the AI classifies your query, checks campus rules, or finds routes in real time.</p>
+        </div>
+        <div class="trace-card" id="model-summary-card">
+          <h4>TensorFlow Intent Classifier</h4>
+          <p id="model-summary-text">Loading model stats...</p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Modal: Exam Eligibility Checker -->
+  <div class="modal-backdrop" id="eligibility-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span>Exam Eligibility Checker</span>
+        <button class="btn btn-sm" data-close="eligibility-modal" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <form id="eligibility-form">
+          <div class="form-group">
+            <label for="elig-attendance">Current Attendance Percentage (0–100%)</label>
+            <input class="form-control" id="elig-attendance" type="number" min="0" max="100" step="0.5" value="72" required />
+          </div>
+          <label class="checkbox-row">
+            <input id="elig-medical" type="checkbox" checked />
+            <span>I have a valid Medical Certificate for leave</span>
+          </label>
+          <label class="checkbox-row">
+            <input id="elig-fees" type="checkbox" checked />
+            <span>Semester tuition & exam fees are cleared</span>
+          </label>
+          <button class="btn btn-primary" type="submit">Evaluate Eligibility Rules</button>
+        </form>
+        <div id="eligibility-result"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Campus Pathfinder -->
+  <div class="modal-backdrop" id="navigator-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span>Campus Pathfinder (A* Search)</span>
+        <button class="btn btn-sm" data-close="navigator-modal" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <form id="navigator-form">
+          <div class="form-group">
+            <label for="nav-start">Starting Point</label>
+            <select class="form-control" id="nav-start"></select>
+          </div>
+          <div class="form-group">
+            <label for="nav-goal">Destination</label>
+            <select class="form-control" id="nav-goal"></select>
+          </div>
+          <button class="btn btn-primary" type="submit">Find Shortest Path (A*)</button>
+        </form>
+        <div id="navigator-result"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

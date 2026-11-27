@@ -1,0 +1,98 @@
+{
+  "description": "Campus Navigation Graph for Module II (A* and BFS Search)",
+  "nodes": {
+    "main_gate": {
+      "name": "Main Gate & Security Desk",
+      "x": 0,
+      "y": 0,
+      "floor": "Ground",
+      "aliases": ["main gate", "gate", "entrance", "security"]
+    },
+    "admin_block": {
+      "name": "Administrative & Admissions Block (Fee Desk)",
+      "x": 80,
+      "y": 20,
+      "floor": "Ground / 1st",
+      "aliases": ["admin block", "admin", "admissions", "accounts", "fee desk", "fees office"]
+    },
+    "placement_cell": {
+      "name": "Training & Placement Cell",
+      "x": 110,
+      "y": 40,
+      "floor": "2nd Floor (Admin Wing)",
+      "aliases": ["placement cell", "placement", "t&p", "career cell"]
+    },
+    "ub_academic": {
+      "name": "Engineering Academic Block (CSE Classrooms)",
+      "x": 150,
+      "y": 80,
+      "floor": "Ground - 3rd",
+      "aliases": ["academic block", "cse classrooms", "classrooms", "engineering block"]
+    },
+    "cse_dept": {
+      "name": "CSE Department & HOD Office",
+      "x": 175,
+      "y": 100,
+      "floor": "2nd Floor (Academic Block)",
+      "aliases": ["cse department", "cse dept", "hod", "hod office", "faculty cabins"]
+    },
+    "ai_lab": {
+      "name": "AI & Machine Learning Lab",
+      "x": 200,
+      "y": 120,
+      "floor": "3rd Floor (Academic Block)",
+      "aliases": ["ai lab", "cse lab", "ml lab", "computer lab", "lab"]
+    },
+    "exam_cell": {
+      "name": "Examination Cell & Controller Office",
+      "x": 130,
+      "y": -20,
+      "floor": "1st Floor (Annex)",
+      "aliases": ["exam cell", "examination cell", "controller office", "exam office"]
+    },
+    "central_library": {
+      "name": "Central Library & Digital Center",
+      "x": 220,
+      "y": 30,
+      "floor": "1st & 2nd Floor",
+      "aliases": ["central library", "library", "reading room", "digital library"]
+    },
+    "auditorium": {
+      "name": "University Auditorium & Seminar Hall",
+      "x": 160,
+      "y": -70,
+      "floor": "Ground",
+      "aliases": ["auditorium", "seminar hall", "hall"]
+    },
+    "cafeteria": {
+      "name": "Student Cafeteria & Food Court",
+      "x": 250,
+      "y": -30,
+      "floor": "Ground",
+      "aliases": ["cafeteria", "canteen", "food court"]
+    },
+    "hostel_zone": {
+      "name": "Student Hostel Complex",
+      "x": 340,
+      "y": 60,
+      "floor": "Campus East",
+      "aliases": ["hostel", "hostels", "boys hostel", "girls hostel", "mess"]
+    }
+  },
+  "edges": [
+    {"from": "main_gate", "to": "admin_block", "distance": 85, "instruction": "Walk straight along Central Avenue past the security checkpost."},
+    {"from": "main_gate", "to": "auditorium", "distance": 180, "instruction": "Take the right palm-tree walkway toward the Auditorium Lawn."},
+    {"from": "admin_block", "to": "placement_cell", "distance": 38, "instruction": "Take the east staircase inside Admin Block to the 2nd Floor."},
+    {"from": "admin_block", "to": "exam_cell", "distance": 68, "instruction": "Exit Admin Block rear corridor toward the Exam Annex (1st Floor)."},
+    {"from": "admin_block", "to": "ub_academic", "distance": 95, "instruction": "Follow the covered walkway north to the Engineering Academic Block."},
+    {"from": "exam_cell", "to": "auditorium", "distance": 62, "instruction": "Head south past the notice plaza to the Auditorium main lobby."},
+    {"from": "exam_cell", "to": "central_library", "distance": 105, "instruction": "Walk east across the Knowledge Courtyard to the Central Library."},
+    {"from": "ub_academic", "to": "cse_dept", "distance": 35, "instruction": "Take the main lift or stairs to the 2nd Floor CSE Wing."},
+    {"from": "ub_academic", "to": "central_library", "distance": 90, "instruction": "Cross the skybridge/pathway east to the Central Library."},
+    {"from": "cse_dept", "to": "ai_lab", "distance": 32, "instruction": "Go one floor up to the 3rd Floor AI & Machine Learning Lab."},
+    {"from": "central_library", "to": "cafeteria", "distance": 72, "instruction": "Exit Library South Gate toward the Student Cafeteria."},
+    {"from": "central_library", "to": "hostel_zone", "distance": 130, "instruction": "Follow the Eastern Campus Road toward the Hostel Complex."},
+    {"from": "auditorium", "to": "cafeteria", "distance": 100, "instruction": "Walk east beside the sports court to reach the Cafeteria."},
+    {"from": "cafeteria", "to": "hostel_zone", "distance": 135, "instruction": "Continue past the basketball court to the Hostel Zone."}
+  ]
+}

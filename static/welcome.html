@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusAssist AI — Brainware University</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Floating Hand-Drawn Doodles -->
+  <div class="doodle-bg" aria-hidden="true">
+    <svg class="doodle-float d1" width="68" height="68" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <path d="M32 8 L37 24 L54 24 L40 34 L45 50 L32 40 L19 50 L24 34 L10 24 L27 24 Z"/>
+    </svg>
+    <svg class="doodle-float d2" width="76" height="76" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <circle cx="16" cy="18" r="6"/><circle cx="48" cy="18" r="6"/><circle cx="32" cy="48" r="6"/>
+      <path d="M22 18 L42 18 M19 23 L29 43 M45 23 L35 43"/>
+    </svg>
+    <svg class="doodle-float d3" width="70" height="70" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <path d="M8 26 L32 14 L56 26 L32 38 Z"/>
+      <path d="M18 32 V46 C18 46 25 52 32 52 C39 52 46 46 46 46 V32"/>
+      <path d="M54 28 V44"/>
+    </svg>
+    <svg class="doodle-float d4" width="66" height="66" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <path d="M10 34 L52 14 L40 50 L30 36 Z"/>
+      <path d="M52 14 L30 36"/>
+    </svg>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"/>
+          <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title-wrap">
+          <div class="brand-title" id="landing-brand">CampusAssist AI — Brainware University</div>
+          <svg class="sketch-underline" viewBox="0 0 260 10" preserveAspectRatio="none">
+            <path d="M2 6 Q 65 1, 130 6 T 258 5" />
+          </svg>
+        </div>
+        <div class="brand-sub">Smart Campus Assistant</div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <a class="btn" href="/chat">Student Chat</a>
+      <a class="btn btn-primary" href="/admin">Professor Portal</a>
+    </div>
+  </header>
+
+  <main class="landing-wrap">
+    <!-- Minimal Hero + Animated Sketch Illustration -->
+    <section class="hero-card">
+      <div>
+        <div class="hero-pill">
+          <span>&#9998;</span>
+          <span>Brainware University • Smart Campus AI</span>
+        </div>
+        <h1 class="hero-title">
+          Ask Anything About <span class="hero-highlight">Your Campus.</span>
+        </h1>
+        <p class="hero-desc">
+          Instant college answers, shortest campus routes, exam eligibility & live notices.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="/chat">Start Chatting &rarr;</a>
+          <a class="btn btn-accent btn-lg" href="/admin">Professor Portal</a>
+        </div>
+      </div>
+
+      <!-- Animated Hand-Drawn AI Mascot & Orbiting Campus Doodles -->
+      <div class="hero-sketch-board">
+        <svg class="mascot-svg" viewBox="0 0 340 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated hand-drawn campus AI mascot">
+          <!-- Faint background network lines -->
+          <path d="M48 64 Q 110 38, 170 66" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5" />
+          <path d="M286 72 Q 230 42, 185 72" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5" />
+          <path d="M58 192 Q 115 210, 145 182" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5" />
+
+          <!-- Floating Sparkles -->
+          <g class="sparkle-pop">
+            <path d="M40 36 L43 44 L51 47 L43 50 L40 58 L37 50 L29 47 L37 44 Z" fill="#fef08a" stroke="#1e293b" stroke-width="2"/>
+          </g>
+          <g class="sparkle-pop s2">
+            <path d="M298 168 L300 174 L306 176 L300 178 L298 184 L296 178 L290 176 L296 174 Z" fill="#bae6fd" stroke="#1e293b" stroke-width="2"/>
+          </g>
+          <g class="sparkle-pop s3">
+            <circle cx="290" cy="40" r="6" fill="#fbcfe8" stroke="#1e293b" stroke-width="2"/>
+          </g>
+
+          <!-- Orbiting Doodle 1: Map Pin / Compass -->
+          <g class="orbit-icon">
+            <rect x="22" y="100" width="46" height="46" rx="12" fill="#bae6fd" stroke="#1e293b" stroke-width="2.3" transform="rotate(-6 45 123)"/>
+            <path d="M45 111 C39 111 35 115 35 121 C35 128 45 136 45 136 C45 136 55 128 55 121 C55 115 51 111 45 111 Z" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+            <circle cx="45" cy="121" r="3" fill="#2563eb"/>
+          </g>
+
+          <!-- Orbiting Doodle 2: Lightbulb -->
+          <g class="orbit-icon o2">
+            <rect x="272" y="88" width="46" height="46" rx="12" fill="#bbf7d0" stroke="#1e293b" stroke-width="2.3" transform="rotate(7 295 111)"/>
+            <path d="M295 99 C289 99 285 103 285 108 C285 112 288 115 290 117 L290 121 L300 121 L300 117 C302 115 305 112 305 108 C305 103 301 99 295 99 Z" fill="#fef08a" stroke="#1e293b" stroke-width="2"/>
+            <line x1="291" y1="125" x2="299" y2="125" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+          </g>
+
+          <!-- Orbiting Doodle 3: Check Badge -->
+          <g class="orbit-icon o3">
+            <rect x="34" y="176" width="44" height="44" rx="12" fill="#e9d5ff" stroke="#1e293b" stroke-width="2.3" transform="rotate(5 56 198)"/>
+            <path d="M47 199 L53 205 L66 191" stroke="#15803d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Main Hand-Drawn AI Robot Mascot -->
+          <g class="bot-bob">
+            <!-- Shadow on notebook -->
+            <ellipse cx="170" cy="222" rx="54" ry="8" fill="rgba(30,41,59,0.14)"/>
+
+            <!-- Graduation Cap -->
+            <path d="M126 56 L170 38 L214 56 L170 72 Z" fill="#2563eb" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M144 63 V76 C144 76 156 84 170 84 C184 84 196 76 196 76 V63" fill="#1d4ed8" stroke="#1e293b" stroke-width="2.3"/>
+            <path d="M210 58 V78" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="210" cy="80" r="3.5" fill="#f59e0b" stroke="#1e293b" stroke-width="1.5"/>
+
+            <!-- Robot Head -->
+            <rect x="122" y="80" width="96" height="72" rx="20" fill="#ffffff" stroke="#1e293b" stroke-width="2.8"/>
+            <!-- Side ears -->
+            <rect x="111" y="104" width="11" height="24" rx="5" fill="#fef08a" stroke="#1e293b" stroke-width="2.3"/>
+            <rect x="218" y="104" width="11" height="24" rx="5" fill="#fef08a" stroke="#1e293b" stroke-width="2.3"/>
+
+            <!-- Screen face -->
+            <rect x="135" y="94" width="70" height="44" rx="12" fill="#eff6ff" stroke="#1e293b" stroke-width="2.2"/>
+            <!-- Blinking Eyes -->
+            <circle class="bot-eye" cx="155" cy="113" r="6" fill="#1e293b"/>
+            <circle class="bot-eye" cx="185" cy="113" r="6" fill="#1e293b"/>
+            <!-- Happy Smile -->
+            <path d="M159 125 Q 170 134, 181 125" stroke="#2563eb" stroke-width="2.8" stroke-linecap="round"/>
+
+            <!-- Robot Body -->
+            <rect x="134" y="158" width="72" height="50" rx="15" fill="#fef08a" stroke="#1e293b" stroke-width="2.6"/>
+            <rect x="150" y="170" width="40" height="22" rx="6" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+            <path d="M158 181 H182" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- Waving Arms -->
+            <path d="M134 172 C116 170, 108 156, 106 144" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="105" cy="141" r="6" fill="#bbf7d0" stroke="#1e293b" stroke-width="2.2"/>
+            <path d="M206 172 C224 174, 232 184, 234 196" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="235" cy="199" r="6" fill="#bbf7d0" stroke="#1e293b" stroke-width="2.2"/>
+
+            <!-- Speech Bubble -->
+            <rect x="218" y="18" width="100" height="32" rx="12" fill="#ffffff" stroke="#1e293b" stroke-width="2.3"/>
+            <path d="M226 50 L216 62 L238 50" fill="#ffffff" stroke="#1e293b" stroke-width="2.3" stroke-linejoin="round"/>
+            <text x="268" y="39" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="800" font-family="Ink Free, Segoe Print, cursive">Hi! Ask me!</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Compact Live Stats Strip -->
+    <section class="stat-strip">
+      <div class="stat-sticker">
+        <div class="stat-num" id="stat-acc">--%</div>
+        <div class="stat-txt">AI Accuracy</div>
+      </div>
+      <div class="stat-sticker">
+        <div class="stat-num" id="stat-intents">--</div>
+        <div class="stat-txt">Topics</div>
+      </div>
+      <div class="stat-sticker">
+        <div class="stat-num" id="stat-places">--</div>
+        <div class="stat-txt">Campus Spots</div>
+      </div>
+      <div class="stat-sticker">
+        <div class="stat-num" id="stat-notices">--</div>
+        <div class="stat-txt">Live Notices</div>
+      </div>
+    </section>
+
+    <!-- Visual Interactive Quick-Launch Cards -->
+    <h2 class="section-heading">Tap a Sketch to Try</h2>
+    <section class="module-grid">
+      <a class="module-card compact" href="/chat?q=Show+latest+college+notices">
+        <div>
+          <div class="feature-icon-wrap" style="background:#fef9c3;">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 6 H21 L25 10 V26 H7 Z" fill="#fff"/>
+              <path d="M11 13 H21 M11 18 H21 M11 22 H17"/>
+            </svg>
+          </div>
+          <h3>Notices</h3>
+          <p>Latest circulars</p>
+        </div>
+        <span class="module-try">Open &rarr;</span>
+      </a>
+
+      <a class="module-card compact" href="/chat?q=How+to+reach+AI+lab+from+main+gate%3F">
+        <div>
+          <div class="feature-icon-wrap" style="background:#dbeafe;">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <circle cx="7" cy="24" r="3.5" fill="#2563eb" stroke="#1e293b" stroke-width="1.8"/>
+              <circle cx="25" cy="8" r="3.5" fill="#22c55e" stroke="#1e293b" stroke-width="1.8"/>
+              <path class="route-dash" d="M9 21 Q 15 10, 22 10" stroke="#1e293b" stroke-width="2.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Campus Map</h3>
+          <p>A* shortest route</p>
+        </div>
+        <span class="module-try">Find Way &rarr;</span>
+      </a>
+
+      <a class="module-card compact" href="/chat?q=My+attendance+is+68%25+with+medical+certificate">
+        <div>
+          <div class="feature-icon-wrap" style="background:#dcfce7;">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="16" cy="16" r="11" fill="#fff"/>
+              <path d="M11 16 L15 20 L22 12" stroke="#15803d" stroke-width="2.8"/>
+            </svg>
+          </div>
+          <h3>Eligibility</h3>
+          <p>Attendance & fees</p>
+        </div>
+        <span class="module-try">Check Now &rarr;</span>
+      </a>
+
+      <a class="module-card compact" href="/chat?q=What+is+the+semester+5+AI+syllabus%3F">
+        <div>
+          <div class="feature-icon-wrap" style="background:#f3e8ff;">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#1e293b" stroke-width="1.8">
+              <line x1="7" y1="10" x2="16" y2="16" />
+              <line x1="7" y1="22" x2="16" y2="16" />
+              <line x1="16" y1="16" x2="25" y2="10" />
+              <line x1="16" y1="16" x2="25" y2="22" />
+              <circle class="nn-pulse" cx="7" cy="10" r="4.5"/>
+              <circle class="nn-pulse n2" cx="7" cy="22" r="4.5"/>
+              <circle class="nn-pulse n3" cx="16" cy="16" r="4.5"/>
+              <circle class="nn-pulse" cx="25" cy="10" r="4.5"/>
+              <circle class="nn-pulse n2" cx="25" cy="22" r="4.5"/>
+            </svg>
+          </div>
+          <h3>Smart Chat</h3>
+          <p>Neural FAQ AI</p>
+        </div>
+        <span class="module-try">Ask AI &rarr;</span>
+      </a>
+
+      <a class="module-card compact" href="/chat?q=what+is+semester+5+ai+sylabus">
+        <div>
+          <div class="feature-icon-wrap" style="background:#ffe4e6;">
+            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round">
+              <circle cx="14" cy="14" r="7" fill="#fff"/>
+              <line x1="19.5" y1="19.5" x2="26" y2="26" stroke-width="2.8"/>
+              <path d="M11 14 H17 M14 11 V17" stroke="#2563eb"/>
+            </svg>
+          </div>
+          <h3>Typo Safe</h3>
+          <p>Fuzzy matching</p>
+        </div>
+        <span class="module-try">Test It &rarr;</span>
+      </a>
+    </section>
+  </main>
+
+  <script>
+    async function loadLandingInfo() {
+      try {
+        const res = await fetch("/api/info");
+        const info = await res.json();
+        document.getElementById("landing-brand").textContent = `CampusAssist AI — ${info.college_name}`;
+        const m = info.model_metrics || {};
+        document.getElementById("stat-acc").textContent = `${m.train_accuracy || "--"}%`;
+        document.getElementById("stat-intents").textContent = m.num_intents ?? "--";
+        document.getElementById("stat-places").textContent = (info.locations || []).length;
+        document.getElementById("stat-notices").textContent = info.notices_count ?? 0;
+      } catch (e) {
+        console.error("Could not load landing stats", e);
+      }
+    }
+    loadLandingInfo();
+  </script>
+</body>
+</html>

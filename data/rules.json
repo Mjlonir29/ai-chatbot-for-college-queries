@@ -1,0 +1,89 @@
+{
+  "description": "Forward-Chaining Knowledge Rules for Module III (Expert System)",
+  "exam_eligibility_rules": [
+    {
+      "id": "R1_FEE_HOLD",
+      "priority": 1,
+      "conditions": {
+        "fee_cleared": false
+      },
+      "status": "ON_HOLD_FEE_DUE",
+      "title": "Admit Card On Hold (Fee Due)",
+      "explanation": "University policy requires all semester tuition/exam fees to be cleared before admit card generation.",
+      "next_step": "Clear pending dues via the Student ERP or Administrative Block Accounts Counter."
+    },
+    {
+      "id": "R2_FULL_ELIGIBLE",
+      "priority": 2,
+      "conditions": {
+        "fee_cleared": true,
+        "min_attendance": 75
+      },
+      "status": "ELIGIBLE",
+      "title": "Fully Eligible for Semester Exams",
+      "explanation": "Attendance meets the >= 75% mandatory requirement and semester fees are cleared.",
+      "next_step": "Download your Admit Card from the Student Portal once notified by the Exam Cell."
+    },
+    {
+      "id": "R3_MEDICAL_CONDONATION",
+      "priority": 3,
+      "conditions": {
+        "fee_cleared": true,
+        "min_attendance": 65,
+        "max_attendance": 74.99,
+        "medical_certificate": true
+      },
+      "status": "CONDONATION_ELIGIBLE",
+      "title": "Eligible via Medical Condonation",
+      "explanation": "Attendance is between 65% and 74.99%, and a valid medical certificate is available for condonation.",
+      "next_step": "Submit the Medical Condonation Form + doctor documents to your CSE Class Mentor and HOD Office."
+    },
+    {
+      "id": "R4_SHORT_NO_MEDICAL",
+      "priority": 4,
+      "conditions": {
+        "fee_cleared": true,
+        "min_attendance": 65,
+        "max_attendance": 74.99,
+        "medical_certificate": false
+      },
+      "status": "CONDITIONAL_REVIEW",
+      "title": "Needs HOD / Dean Review",
+      "explanation": "Attendance is in the borderline 65%–74.99% band without a medical certificate.",
+      "next_step": "Meet your CSE Mentor / HOD immediately to check remedial class or special condonation options."
+    },
+    {
+      "id": "R5_DETAINED",
+      "priority": 5,
+      "conditions": {
+        "fee_cleared": true,
+        "max_attendance": 64.99
+      },
+      "status": "NOT_ELIGIBLE",
+      "title": "Not Eligible (Short Attendance < 65%)",
+      "explanation": "Attendance below 65% falls under the minimum university threshold for end-semester exams.",
+      "next_step": "Contact the CSE HOD and Examination Cell urgently for semester-drop/re-registration guidance."
+    }
+  ],
+  "scholarship_rules": [
+    {
+      "id": "S1_MERIT_GOLD",
+      "title": "University Merit Scholarship",
+      "conditions": {
+        "min_cgpa": 8.5,
+        "max_backlogs": 0,
+        "min_attendance": 75
+      },
+      "explanation": "CGPA >= 8.5, zero active backlogs, and >= 75% attendance qualify for University Merit Scholarship review."
+    },
+    {
+      "id": "S2_SVMCM",
+      "title": "SVMCM / Govt. Means Scholarship",
+      "conditions": {
+        "min_cgpa": 6.5,
+        "max_income_lakh": 2.5
+      },
+      "explanation": "Annual family income <= 2.5 Lakhs and good academic standing qualify for SVMCM / state scholarship verification."
+    }
+  ]
+}

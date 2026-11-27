@@ -1,0 +1,19 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache & test files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local runtime database and auto-trained model files
+data/college.db
+data/model_artifacts/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

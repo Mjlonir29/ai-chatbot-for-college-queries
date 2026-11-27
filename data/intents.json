@@ -1,0 +1,314 @@
+{
+  "college_name": "Brainware University (B.Tech CSE Portal)",
+  "last_updated": "2026-11-27",
+  "intents": [
+    {
+      "tag": "greeting",
+      "category": "General",
+      "patterns": [
+        "hi",
+        "hello",
+        "hey",
+        "good morning",
+        "good afternoon",
+        "good evening",
+        "hi there",
+        "hello chatbot",
+        "namaste",
+        "hey assistant",
+        "hii",
+        "hello bot"
+      ],
+      "responses": [
+        "Hello! Welcome to CampusAssist AI for Brainware University (B.Tech CSE). Ask me about the Sem V AI syllabus, exam eligibility, fees, admissions, campus directions, or notices!"
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "category": "General",
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you later",
+        "thanks",
+        "thank you",
+        "thank you so much",
+        "ok thanks",
+        "that helps bye",
+        "thanks a lot",
+        "bye chatbot"
+      ],
+      "responses": [
+        "You're welcome! Feel free to come back anytime you have college queries. Good luck with your studies!"
+      ]
+    },
+    {
+      "tag": "bot_identity",
+      "category": "General",
+      "patterns": [
+        "who are you",
+        "what can you do",
+        "how do you work",
+        "what ai do you use",
+        "help me",
+        "tell me about yourself",
+        "which syllabus concepts do you use",
+        "what are your features",
+        "how does this chatbot work",
+        "what can i ask you"
+      ],
+      "responses": [
+        "I am CampusAssist AI, a self-contained college assistant for Brainware University. I combine a structured Knowledge Base, an A* Campus Pathfinder, a Rule-Based Eligibility Advisor, a TensorFlow Neural Network classifier, and Fuzzy Matching to handle typos and ambiguous questions. Turn on 'AI Under the Hood' in the chat header to inspect how each answer is generated!"
+      ]
+    },
+    {
+      "tag": "sem5_syllabus",
+      "category": "Academics",
+      "patterns": [
+        "what is the semester 5 ai syllabus",
+        "tell me about bts57201a",
+        "artificial intelligence syllabus modules",
+        "how many credits is ai subject",
+        "what topics are in module 1 to 5",
+        "sem 5 cse artificial intelligence course",
+        "what are the course outcomes for ai",
+        "practical topics for ai semester 5",
+        "prolog and tensorflow in syllabus",
+        "sem 5 ai syllabus",
+        "bts57201a syllabus and modules",
+        "give me artificial intelligence syllabus"
+      ],
+      "responses": [
+        "Course: BTS57201A — Artificial Intelligence (B.Tech CSE, Semester V, 3 Credits, 2L + 2P per week).\n• Module I: Fundamentals of AI (Intelligent Agents, State Space Search, Production Systems).\n• Module II: Uninformed & Informed Search (BFS, DFS, IDDFS, Best-First, A*, AO*, CSP, Minimax, Alpha-Beta).\n• Module III: Knowledge Representation (Propositional & First-Order Logic, Resolution, Forward/Backward Chaining, PROLOG, Expert Systems).\n• Module IV: Planning & ANN (STRIPS, Blocks World, Perceptrons, Multilayer Neural Networks, TensorFlow).\n• Module V: Uncertainty (Non-Monotonic Reasoning, Semantic Nets, Fuzzy Logic, Bayes' Theorem, Bayesian Networks)."
+      ]
+    },
+    {
+      "tag": "admissions_process",
+      "category": "Admissions",
+      "patterns": [
+        "how to take admission in btech cse",
+        "what is the admission process",
+        "eligibility criteria for engineering admission",
+        "documents required for admission",
+        "when do admissions open",
+        "how to apply for college admission",
+        "entrance exam for btech admission",
+        "admission helpdesk details",
+        "btech admission eligibility",
+        "admission documents checklist"
+      ],
+      "responses": [
+        "B.Tech CSE Admissions Overview:\n• Eligibility: 10+2 (Physics, Chemistry, Mathematics) with minimum 50–60% aggregate (as per university norms) + valid entrance/merit score.\n• Steps: (1) Online application at the university portal or Admissions Desk in the Admin Block, (2) Document verification (10th/12th marksheets, ID proof, photos, migration/transfer certificate), (3) Seat allotment & fee payment.\n• Visit the Administrative Block (Ground Floor Admissions Desk) between 10:00 AM and 5:00 PM (Mon–Sat)."
+      ]
+    },
+    {
+      "tag": "fee_structure",
+      "category": "Administration",
+      "patterns": [
+        "what is the semester fee",
+        "tell me about fee structure",
+        "how to pay college fees online",
+        "where is the accounts and fee desk",
+        "what is the late fee fine",
+        "fee payment last date",
+        "tuition fee installment options",
+        "exam form fees",
+        "semester tuition fee details",
+        "online fee payment portal"
+      ],
+      "responses": [
+        "Fee Payment & Accounts Desk Info:\n• Semester tuition and exam fees can be paid online via the Student Portal (ERP) or at the Accounts Counter in the Administrative Block.\n• Payment Deadline: Check the latest Notice Board on the portal; late submissions typically incur a weekly late fine after the grace period.\n• Always download the ERP fee receipt—exam admit cards require 'Fee Cleared' status."
+      ]
+    },
+    {
+      "tag": "exam_rules",
+      "category": "Examinations",
+      "patterns": [
+        "what are the exam rules",
+        "minimum attendance required for exam",
+        "how does attendance condonation work",
+        "what happens if i have a backlog",
+        "how to download admit card",
+        "passing marks in semester exam",
+        "where is the examination cell",
+        "medical leave for attendance shortage",
+        "exam attendance requirement",
+        "end semester exam guidelines"
+      ],
+      "responses": [
+        "Examination & Attendance Rules:\n• Minimum 75% attendance is required to appear in End-Semester Examinations.\n• Students with 65%–74% attendance and valid medical documentation may apply for condonation through the CSE HOD and Examination Cell.\n• Passing criteria require clearing both continuous internal evaluation (CIE) and end-semester theory/practical components.\n• Want to test your exact situation? Click 'Check Exam Eligibility' or ask: 'Check my exam eligibility'."
+      ],
+      "quick_action": "eligibility_checker"
+    },
+    {
+      "tag": "scholarship_info",
+      "category": "Administration",
+      "patterns": [
+        "what scholarships are available",
+        "how to apply for svmcm scholarship",
+        "merit scholarship criteria",
+        "is there any fee waiver or financial aid",
+        "swami vivekananda scholarship details",
+        "cgpa needed for scholarship",
+        "national scholarship portal nsp",
+        "scholarship eligibility and documents",
+        "student financial aid scholarship"
+      ],
+      "responses": [
+        "Scholarships & Financial Aid:\n• University Merit Scholarship: Available for top academic performers with high CGPA, zero active backlogs, and >= 75% attendance.\n• Govt. Schemes: Eligible West Bengal students can apply for SVMCM (Swami Vivekananda Merit-cum-Means) or Oasis/NSP scholarships through the Scholarship Desk in the Admin Block.\n• Bring your latest marksheet, income certificate, bonafide letter, and fee receipt for verification."
+      ]
+    },
+    {
+      "tag": "timetable_classes",
+      "category": "Academics",
+      "patterns": [
+        "what are the college class timings",
+        "when do classes start and end",
+        "tell me about lab schedule",
+        "academic calendar and holidays",
+        "where is the semester 5 timetable",
+        "how many hours of classes per week",
+        "class routine and timings",
+        "cse timetable schedule"
+      ],
+      "responses": [
+        "Class & Lab Timings:\n• Regular academic hours run Monday to Friday (typically 9:30 AM – 4:30 PM), with select make-up/club sessions on Saturdays.\n• BTS57201A (AI) has 2 Lecture hours + 2 Practical lab hours weekly (60 total allotted hours).\n• Section-wise room allocations and daily timetables are pinned on the CSE Department Notice Board and the Student ERP."
+      ]
+    },
+    {
+      "tag": "library_services",
+      "category": "Campus Life",
+      "patterns": [
+        "what are the library timings",
+        "how many books can i borrow from library",
+        "does library have ieee or digital journals",
+        "library late return fine",
+        "how to issue books in central library",
+        "where can i find ai reference textbooks",
+        "central library rules and books",
+        "library card book issue"
+      ],
+      "responses": [
+        "Central Library Services:\n• Open Hours: Monday–Saturday, 8:30 AM – 7:00 PM (extended hours during semester exams).\n• Borrowing Limit: Undergraduate students can borrow up to 4 books for 14 days using their University Smart ID Card.\n• Digital Access: Includes IEEE Xplore, Springer, and e-books (accessible via campus Wi-Fi/portal). Reference books like Russell & Norvig (AI) and Rich & Knight are available in the Reference Section."
+      ]
+    },
+    {
+      "tag": "hostel_transport",
+      "category": "Campus Life",
+      "patterns": [
+        "is hostel facility available",
+        "tell me about hostel rooms and mess",
+        "college bus route and transport",
+        "how to apply for hostel accommodation",
+        "how to reach campus from barasat station",
+        "hostel fees and rules",
+        "boys and girls hostel details",
+        "university shuttle bus transport"
+      ],
+      "responses": [
+        "Hostel & Campus Transport:\n• Separate on-campus Boys' and Girls' Hostels are available with Wi-Fi, 24x7 security, study rooms, and mess dining.\n• Transport: Dedicated university shuttle/bus services connect Barasat station and major Kolkata/North 24 Parganas routes.\n• Contact the Hostel Warden Office or Transport Desk in the Administrative Block for seat availability and route passes."
+      ]
+    },
+    {
+      "tag": "placements_internships",
+      "category": "Placements",
+      "patterns": [
+        "how are college placements for cse",
+        "which companies visit for recruitment",
+        "tell me about internship support",
+        "where is the placement cell",
+        "pre placement training and coding classes",
+        "campus recruitment eligibility",
+        "cse placement statistics and companies",
+        "summer internship guidance"
+      ],
+      "responses": [
+        "Training & Placement Cell (T&P):\n• The T&P Cell conducts aptitude, DSA, full-stack, and AI/ML mock interviews starting from Semester V.\n• Students are encouraged to complete summer internships after Sem V/VI and maintain zero backlogs for Tier-1 drives.\n• Visit the Placement Cell (2nd Floor, Admin/Placement Wing) for resume reviews and company registration."
+      ]
+    },
+    {
+      "tag": "faculty_hod_contacts",
+      "category": "Administration",
+      "patterns": [
+        "how to contact cse hod",
+        "who is my academic mentor",
+        "department office contact details",
+        "where do i submit leave application",
+        "student helpdesk email or room",
+        "faculty cabin location",
+        "cse department hod contact",
+        "mentor cabin and email"
+      ],
+      "responses": [
+        "CSE Department & Faculty Contacts:\n• CSE HOD Office & Faculty Cabins are located in the CSE Department Wing (Engineering Academic Block, 2nd Floor).\n• For medical leave, attendance queries, or project approvals, first submit your application to your assigned Class Mentor / Batch Coordinator, then route it to the HOD Office.\n• General Student Helpdesk: helpdesk@brainware-campus.edu (editable by Admin)."
+      ]
+    },
+    {
+      "tag": "id_card_bonafide",
+      "category": "Administration",
+      "patterns": [
+        "i lost my id card what to do",
+        "how to get a bonafide certificate",
+        "need character certificate or transcript",
+        "how to apply for duplicate id card",
+        "student portal password reset",
+        "bonafide certificate application",
+        "duplicate student id card"
+      ],
+      "responses": [
+        "Certificates & ID Card Requests:\n• Bonafide / Character Certificate: Submit an online request on the Student ERP or fill the Student Service Form at the Admin Block Counter (processing time: 2–3 working days).\n• Lost ID Card: Report immediately to Security/Admin Desk, submit an application with a duplicate card fee receipt, and collect a replacement within 3–5 days."
+      ]
+    },
+    {
+      "tag": "clubs_events",
+      "category": "Campus Life",
+      "patterns": [
+        "what student clubs are in college",
+        "is there a coding club or hackathon",
+        "when is the annual tech fest",
+        "ai and robotics club activities",
+        "how to join cultural or sports club",
+        "college tech fest and hackathon",
+        "coding club registration"
+      ],
+      "responses": [
+        "Student Clubs & Technical Societies:\n• Active clubs include the CSE Coding & Competitive Programming Club, AI/ML & Robotics Society, Cyber Security Guild, Cultural Club, Sports Committee, and NSS.\n• Annual hackathons, project expos, and tech fests are held in the Auditorium and CSE Labs—watch the Notice Board for registration links!"
+      ]
+    },
+    {
+      "tag": "campus_directions",
+      "category": "Navigation",
+      "patterns": [
+        "how do i reach the library",
+        "directions from main gate to cse lab",
+        "where is the exam cell",
+        "route from cafeteria to auditorium",
+        "how to go to admin block",
+        "campus map and building directions",
+        "where is the ai lab located",
+        "shortest route inside campus"
+      ],
+      "responses": [
+        "I can calculate the shortest campus route using A* Search! Try asking with two places, like: 'How to go from Main Gate to AI Lab?' or open the Campus Pathfinder card."
+      ],
+      "quick_action": "campus_pathfinder"
+    },
+    {
+      "tag": "attendance_eligibility_check",
+      "category": "Examinations",
+      "patterns": [
+        "check my exam eligibility",
+        "am i eligible for semester exam",
+        "my attendance is 68 percent can i give exam",
+        "calculate my exam eligibility",
+        "check attendance and fee clearance",
+        "my attendance is 70 with medical certificate",
+        "exam eligibility calculator"
+      ],
+      "responses": [
+        "Let's check your exam eligibility using our Policy Rule Engine! Use the interactive Eligibility Checker below—or tell me your attendance percentage (e.g., 'attendance 68 medical yes fees paid')."
+      ],
+      "quick_action": "eligibility_checker"
+    }
+  ]
+}
