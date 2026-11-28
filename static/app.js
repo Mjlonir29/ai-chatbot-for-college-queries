@@ -275,7 +275,7 @@ async function loadInitialInfo() {
 loadInitialInfo();
 addMessage(
   "bot",
-  "Hello! I'm **CampusAssist AI**, your smart college assistant.\nAsk me about **courses & syllabus**, **exam eligibility**, **fees**, **admissions**, **campus directions**, or **latest notices**!"
+  "Hello! I'm **CampusAssist AI**, your smart college assistant for **all semesters (Sem I – Sem VIII)**.\nAsk me about **any semester syllabus**, **SGPA/CGPA**, **backlogs**, **exam eligibility**, **fees**, **scholarships**, **Wi-Fi/ERP**, **internships**, or **campus directions**!"
 );
 
 // Support deep-linked starter queries from the Landing Page (?q=...)

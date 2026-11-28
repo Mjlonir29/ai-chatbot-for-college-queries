@@ -47,12 +47,29 @@ def test_module_iii_rule_engine() -> None:
 
 
 def test_chat_pipeline_all_modules() -> None:
-    # Module IV + V: Syllabus query (including minor typo)
+    # Module IV + V: Syllabus query across semesters (including minor typo)
     res_syl = client.post("/api/chat", json={"message": "what is semester 5 ai sylabus"})
     assert res_syl.status_code == 200
     syl = res_syl.json()
-    assert syl["intent"] == "sem5_syllabus"
+    assert syl["intent"] == "sem5_6_third_year"
     assert syl["decision_tier"] == "confident"
+
+    # All-semester coverage checks (1st Year, 2nd Year, Final Year, CGPA, Backlogs, Wi-Fi, Internship NOC)
+    expected_routes = [
+        ("what are the sem 1 and sem 2 subjects", "sem1_2_first_year"),
+        ("what subjects are in sem 3 and sem 4", "sem3_4_second_year"),
+        ("final year sem 7 and sem 8 project rules", "sem7_8_final_year"),
+        ("how is cgpa and sgpa calculated", "grading_cgpa_sgpa"),
+        ("what happens if i have a backlog", "backlog_supplementary"),
+        ("how to connect to campus wifi", "wifi_it_support"),
+        ("how to get noc for summer internship", "summer_internship_noc"),
+    ]
+    for q_text, expected_tag in expected_routes:
+        resp = client.post("/api/chat", json={"message": q_text})
+        assert resp.status_code == 200
+        body = resp.json()
+        assert body["intent"] == expected_tag, f"Query '{q_text}' predicted {body['intent']}"
+        assert body["decision_tier"] == "confident"
 
     # Module II via natural language chat
     res_nav = client.post("/api/chat", json={"message": "how to reach ai lab from main gate"})

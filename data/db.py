@@ -13,18 +13,18 @@ DB_PATH = Path(__file__).resolve().parent / "college.db"
 
 DEFAULT_NOTICES = [
     (
-        "Sem V AI Project & Practical Submission",
-        "B.Tech CSE Semester V students must submit their BTS57201A Artificial Intelligence practical files and mini-project demo before the end-semester practical exam.",
+        "Semester I–VIII Academic Calendar & ERP Registration",
+        "All students across 1st to Final Year must verify their semester registration, elective choices, and ABC/APAAR ID on the Student ERP.",
         "Academics",
     ),
     (
-        "End-Semester Exam Form & Attendance Check",
-        "Students with attendance between 65% and 74% due to medical reasons should submit condonation forms at the CSE HOD office with doctor certificates.",
+        "End-Semester Exam Form & Attendance Check (All Semesters)",
+        "Students with attendance between 65% and 74% due to medical reasons should submit condonation forms at their Department Office with doctor certificates.",
         "Examinations",
     ),
     (
-        "Campus Placement Pre-Training Workshop",
-        "Aptitude and DSA mock sessions for 5th Semester CSE students run every Wednesday at 3:00 PM in the Auditorium / Placement Wing.",
+        "Campus Placement & Internship Drive Registration",
+        "Pre-final and final year students (Sem VI–VIII) can register for upcoming summer internships and campus recruitment drives at the Training & Placement Cell.",
         "Placements",
     ),
 ]

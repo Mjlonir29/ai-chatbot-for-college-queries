@@ -1,6 +1,6 @@
 {
-  "college_name": "Brainware University (B.Tech CSE Portal)",
-  "last_updated": "2026-11-27",
+  "college_name": "Brainware University (All Semesters)",
+  "last_updated": "2026-11-28",
   "intents": [
     {
       "tag": "greeting",
@@ -20,7 +20,7 @@
         "hello bot"
       ],
       "responses": [
-        "Hello! Welcome to CampusAssist AI for Brainware University (B.Tech CSE). Ask me about the Sem V AI syllabus, exam eligibility, fees, admissions, campus directions, or notices!"
+        "Hello! Welcome to CampusAssist AI for all semesters (Sem I to Sem VIII). Ask me about any semester syllabus, SGPA/CGPA, exam rules, backlogs, fees, scholarships, Wi-Fi/ERP, internships, hostel, or campus directions!"
       ]
     },
     {
@@ -36,10 +36,11 @@
         "ok thanks",
         "that helps bye",
         "thanks a lot",
-        "bye chatbot"
+        "bye chatbot",
+        "appreciated thank you"
       ],
       "responses": [
-        "You're welcome! Feel free to come back anytime you have college queries. Good luck with your studies!"
+        "You're welcome! Feel free to ask anytime across any semester. Wishing you great success in your studies!"
       ]
     },
     {
@@ -52,53 +53,272 @@
         "what ai do you use",
         "help me",
         "tell me about yourself",
-        "which syllabus concepts do you use",
         "what are your features",
         "how does this chatbot work",
-        "what can i ask you"
+        "what can i ask you",
+        "which students can use this bot",
+        "is this for all semesters"
       ],
       "responses": [
-        "I am CampusAssist AI, a self-contained college assistant for Brainware University. I combine a structured Knowledge Base, an A* Campus Pathfinder, a Rule-Based Eligibility Advisor, a TensorFlow Neural Network classifier, and Fuzzy Matching to handle typos and ambiguous questions. Turn on 'AI Under the Hood' in the chat header to inspect how each answer is generated!"
+        "I am CampusAssist AI, a 100% offline campus assistant built for students across ALL semesters (1st Year to Final Year). I answer academic, exam, fee, scholarship, hostel, Wi-Fi/ERP, internship, and placement questions, calculate shortest campus routes (A* Search), and check exam eligibility rules. Turn on 'AI Under the Hood' to see how I think!"
       ]
     },
     {
-      "tag": "sem5_syllabus",
+      "tag": "sem1_2_first_year",
       "category": "Academics",
       "patterns": [
-        "what is the semester 5 ai syllabus",
-        "tell me about bts57201a",
-        "artificial intelligence syllabus modules",
-        "how many credits is ai subject",
-        "what topics are in module 1 to 5",
-        "sem 5 cse artificial intelligence course",
-        "what are the course outcomes for ai",
-        "practical topics for ai semester 5",
-        "prolog and tensorflow in syllabus",
-        "sem 5 ai syllabus",
-        "bts57201a syllabus and modules",
-        "give me artificial intelligence syllabus"
+        "what is the first year syllabus",
+        "sem 1 and sem 2 subjects",
+        "semester 1 courses for btech",
+        "semester 2 syllabus details",
+        "what do we study in 1st year",
+        "first semester engineering subjects",
+        "basic electrical and c programming in sem 1",
+        "engineering mathematics 1 and 2 syllabus",
+        "induction program and first year subjects",
+        "freshers semester 1 curriculum",
+        "physics and chemistry group in sem 1 sem 2"
       ],
       "responses": [
-        "Course: BTS57201A — Artificial Intelligence (B.Tech CSE, Semester V, 3 Credits, 2L + 2P per week).\n• Module I: Fundamentals of AI (Intelligent Agents, State Space Search, Production Systems).\n• Module II: Uninformed & Informed Search (BFS, DFS, IDDFS, Best-First, A*, AO*, CSP, Minimax, Alpha-Beta).\n• Module III: Knowledge Representation (Propositional & First-Order Logic, Resolution, Forward/Backward Chaining, PROLOG, Expert Systems).\n• Module IV: Planning & ANN (STRIPS, Blocks World, Perceptrons, Multilayer Neural Networks, TensorFlow).\n• Module V: Uncertainty (Non-Monotonic Reasoning, Semantic Nets, Fuzzy Logic, Bayes' Theorem, Bayesian Networks)."
+        "1st Year (Semester I & Semester II) Foundation Curriculum:\n• Core Theory: Engineering Mathematics I & II, Engineering Physics, Engineering Chemistry, Basic Electrical Engineering, Programming for Problem Solving (C), and English/Communication.\n• Practicals & Workshops: Physics/Chemistry Labs, C Programming Lab, Engineering Graphics & Design (CAD), Workshop/Manufacturing Practices, and Student Induction.\n• Full unit-wise PDFs are available on the Student ERP under 'Academic Curriculum -> Sem I/II'."
+      ]
+    },
+    {
+      "tag": "sem3_4_second_year",
+      "category": "Academics",
+      "patterns": [
+        "what is the second year syllabus",
+        "sem 3 and sem 4 subjects",
+        "semester 3 courses for cse",
+        "semester 4 syllabus details",
+        "what subjects are in 2nd year",
+        "data structures and algorithms semester 3",
+        "dbms and operating system in sem 4",
+        "discrete mathematics and computer organization",
+        "object oriented programming java in 2nd year",
+        "formal language and automata theory sem 4",
+        "second year core subjects"
+      ],
+      "responses": [
+        "2nd Year (Semester III & Semester IV) Core Curriculum:\n• Semester III: Data Structures & Algorithms (DSA), Digital Electronics, Computer Organization & Architecture, Discrete Mathematics, Object-Oriented Programming (C++/Java), and Economics/Humanities.\n• Semester IV: Database Management Systems (DBMS), Operating Systems (OS), Design & Analysis of Algorithms (DAA), Formal Language & Automata Theory, Software Engineering, and Environmental Science.\n• Check your department ERP section for lab manuals and question banks."
+      ]
+    },
+    {
+      "tag": "sem5_6_third_year",
+      "category": "Academics",
+      "patterns": [
+        "what is the third year syllabus",
+        "sem 5 and sem 6 subjects",
+        "semester 5 ai syllabus",
+        "semester 6 courses and electives",
+        "what subjects are in 3rd year",
+        "computer networks and compiler design",
+        "artificial intelligence and machine learning in sem 5 sem 6",
+        "web technology and professional electives 3rd year",
+        "pre final year curriculum",
+        "bts57201a artificial intelligence syllabus",
+        "third year practicals and mini project"
+      ],
+      "responses": [
+        "3rd Year (Semester V & Semester VI) Curriculum:\n• Semester V: Artificial Intelligence (BTS57201A — Search, Logic, Planning, ANN & Uncertainty), Computer Networks, Database/Web Technologies, Compiler Design, Professional Electives, and AI/Networks Practicals.\n• Semester VI: Machine Learning, Cloud Computing / Big Data, Cryptography & Network Security, Open Electives, Mini Project, and Summer Internship preparation.\n• Download detailed module sheets from the Academic Portal."
+      ]
+    },
+    {
+      "tag": "sem7_8_final_year",
+      "category": "Academics",
+      "patterns": [
+        "what is the fourth year syllabus",
+        "sem 7 and sem 8 subjects",
+        "final year project rules",
+        "semester 7 courses and electives",
+        "semester 8 industrial training and major project",
+        "capstone project guidelines final year",
+        "how many credits is final year project",
+        "4th year seminar and viva rules",
+        "last semester internship or project",
+        "final year curriculum details"
+      ],
+      "responses": [
+        "4th / Final Year (Semester VII & Semester VIII) Curriculum:\n• Semester VII: Major Project Phase I, Advanced Electives (Deep Learning, IoT, Blockchain, Cyber Security), Management/Open Electives, and Industrial Training evaluation.\n• Semester VIII: Major Project Phase II (Capstone Thesis + Viva Voce), Grand Viva / Seminar, and full-semester Industry Internship (with HOD & T&P approval).\n• Project synopsis approvals and mentor allotments happen in the first 3 weeks of Semester VII."
+      ]
+    },
+    {
+      "tag": "all_semesters_curriculum",
+      "category": "Academics",
+      "patterns": [
+        "where to download syllabus for all semesters",
+        "how many credits to graduate btech",
+        "explain cbcs credit system",
+        "how do open electives work",
+        "how to choose professional electives",
+        "total semesters and credit structure",
+        "syllabus pdf download portal",
+        "honours and minor degree credits",
+        "academic curriculum for all departments",
+        "course credit distribution"
+      ],
+      "responses": [
+        "Curriculum & Credit System (All Semesters):\n• The 4-year B.Tech program spans 8 semesters (~160–165 total credits) following the Choice Based Credit System (CBCS).\n• Credits combine Core Theory, Practical Labs, Humanities/Management, Professional & Open Electives (from Sem V onwards), Summer Internships, and the Final Year Major Project.\n• Syllabus PDFs for every semester and department are hosted on the Student ERP under 'Academics -> Syllabus & Curriculum'."
+      ]
+    },
+    {
+      "tag": "grading_cgpa_sgpa",
+      "category": "Examinations",
+      "patterns": [
+        "how is cgpa and sgpa calculated",
+        "convert cgpa to percentage formula",
+        "what is the grading scale o e a b c",
+        "what are internal and external marks split",
+        "passing grade in theory and lab",
+        "difference between sgpa and ygp",
+        "how to calculate semester gpa",
+        "minimum cgpa for degree",
+        "grade point table marks to grade",
+        "continuous internal evaluation cie marks"
+      ],
+      "responses": [
+        "Grading, SGPA & CGPA Rules:\n• Evaluation Split: Typically 40% Continuous Internal Evaluation (CIE: class tests, assignments, attendance) + 60% End-Semester Examination.\n• Grade Points (10-point scale): O (10: 90–100), E (9: 80–89), A (8: 70–79), B (7: 60–69), C (6: 50–59), D (5: 40–49), F (Fail/Backlog).\n• SGPA = Sum(Course Credits × Grade Point) / Total Semester Credits; CGPA is the cumulative weighted average across all completed semesters.\n• Standard Percentage Conversion: (CGPA - 0.75) × 10 (or as printed on the official university transcript)."
+      ]
+    },
+    {
+      "tag": "exam_rules",
+      "category": "Examinations",
+      "patterns": [
+        "what are the exam rules",
+        "minimum attendance required for exam",
+        "how does attendance condonation work",
+        "passing marks in semester exam",
+        "where is the examination cell",
+        "medical leave for attendance shortage",
+        "exam attendance requirement",
+        "end semester exam guidelines",
+        "what is allowed inside exam hall",
+        "calculator rules in semester exam"
+      ],
+      "responses": [
+        "Examination & Attendance Rules (All Semesters):\n• Minimum 75% attendance is required in both theory and practicals to appear in End-Semester Examinations.\n• Students with 65%–74% attendance and valid medical proof may apply for condonation through their Class Mentor, HOD, and Examination Cell.\n• Carry your University Smart ID Card and printed Admit Card; programmable/smartwatches are strictly prohibited.\n• Want to check your exact eligibility? Use the Exam Eligibility Checker tool or type your attendance %."
+      ],
+      "quick_action": "eligibility_checker"
+    },
+    {
+      "tag": "backlog_supplementary",
+      "category": "Examinations",
+      "patterns": [
+        "what happens if i have a backlog",
+        "how to clear supplementary exam",
+        "year lag or promotion rules",
+        "how many backlogs are allowed for next year",
+        "how to fill arrear exam form",
+        "supplementary exam fees and dates",
+        "if i fail one subject in sem 2",
+        "backlog paper clearance rules",
+        "carry over paper rules",
+        "can i appear for backlog with regular exam"
+      ],
+      "responses": [
+        "Backlog & Supplementary Examination Rules:\n• Odd-semester backlogs (Sem I, III, V, VII) are normally cleared during the next Odd End-Semester cycle, and Even-semester backlogs (Sem II, IV, VI, VIII) during Even cycles (plus special final-year supplementary drives).\n• Fill the Backlog/Arrear Form separately on the Student ERP before the Exam Cell deadline and pay the per-paper exam fee.\n• Check the current Academic Regulation booklet on the ERP for exact credit-threshold promotion/year-lag limits."
+      ]
+    },
+    {
+      "tag": "revaluation_review",
+      "category": "Examinations",
+      "patterns": [
+        "how to apply for paper rechecking",
+        "revaluation and scrutiny process",
+        "can i see photocopy of my answer script",
+        "review form last date and fee",
+        "my marks are less than expected how to review",
+        "post publication review ppr",
+        "post publication scrutiny pps",
+        "answer sheet reevaluation"
+      ],
+      "responses": [
+        "Paper Review, Scrutiny & Revaluation (PPR / PPS):\n• Within 7–10 days of result publication, students can apply online through the Student ERP for Post-Publication Review (re-evaluation) or Scrutiny (marks re-totaling) or request an answer-script photocopy.\n• A nominal per-subject review fee applies; if marks change, an updated grade card is issued by the Examination Cell."
+      ]
+    },
+    {
+      "tag": "admit_card_hall_ticket",
+      "category": "Examinations",
+      "patterns": [
+        "how to download admit card",
+        "admit card not showing on portal",
+        "hall ticket download error",
+        "admit card hold due to fee or attendance",
+        "when will semester admit card be released",
+        "wrong subject or photo on admit card",
+        "where to get admit card signed"
+      ],
+      "responses": [
+        "Admit Card / Hall Ticket Guide:\n• Admit cards are released on the Student ERP 4–7 days before End-Semester Exams once Attendance (>= 75% or condoned) and Fee Clearance are verified.\n• If your admit card is on hold or shows a subject/photo mismatch, immediately visit the Accounts Desk (for fee sync) or Examination Cell (Annex 1st Floor) with your fee receipt."
+      ]
+    },
+    {
+      "tag": "results_marksheet",
+      "category": "Examinations",
+      "patterns": [
+        "when will semester results come out",
+        "how to check exam result online",
+        "where to collect original marksheet",
+        "provisional grade card download",
+        "i lost my semester marksheet",
+        "name correction in grade card",
+        "consolidated marksheet after graduation",
+        "semester result publication date",
+        "download semester result and grade card"
+      ],
+      "responses": [
+        "Results & Marksheets:\n• Provisional results are published on the Student ERP ~3–4 weeks after exams conclude.\n• Original hard-copy semester marksheets are distributed through the Department Coordinator / Examination Cell once notified.\n• For lost marksheets or name corrections, submit an application with ID proof and supporting documents at the Examination Cell."
       ]
     },
     {
       "tag": "admissions_process",
       "category": "Admissions",
       "patterns": [
-        "how to take admission in btech cse",
+        "how to take admission in college",
         "what is the admission process",
-        "eligibility criteria for engineering admission",
+        "eligibility criteria for btech admission",
         "documents required for admission",
         "when do admissions open",
         "how to apply for college admission",
-        "entrance exam for btech admission",
+        "entrance exam for admission",
         "admission helpdesk details",
-        "btech admission eligibility",
+        "mca bca btech mtech admission process",
         "admission documents checklist"
       ],
       "responses": [
-        "B.Tech CSE Admissions Overview:\n• Eligibility: 10+2 (Physics, Chemistry, Mathematics) with minimum 50–60% aggregate (as per university norms) + valid entrance/merit score.\n• Steps: (1) Online application at the university portal or Admissions Desk in the Admin Block, (2) Document verification (10th/12th marksheets, ID proof, photos, migration/transfer certificate), (3) Seat allotment & fee payment.\n• Visit the Administrative Block (Ground Floor Admissions Desk) between 10:00 AM and 5:00 PM (Mon–Sat)."
+        "Admissions Overview (UG & PG Programs):\n• Eligibility: 10+2 with required subject combination (PCM for B.Tech) and minimum aggregate percentage as per university norms, plus entrance/merit counseling.\n• Steps: (1) Online application or visit Admissions Desk (Admin Block Ground Floor), (2) Document verification (10th/12th/UG marksheets, ID proof, photos, Migration/TC), (3) Seat allotment & fee payment.\n• Admissions Desk Hours: 10:00 AM – 5:00 PM (Mon–Sat)."
+      ]
+    },
+    {
+      "tag": "lateral_entry_transfer",
+      "category": "Admissions",
+      "patterns": [
+        "how does lateral entry admission work",
+        "diploma to btech 2nd year admission",
+        "jelet lateral entry eligibility",
+        "can i enter directly in semester 3",
+        "credit transfer from another university",
+        "lateral entry documents required",
+        "bsc to btech lateral entry"
+      ],
+      "responses": [
+        "Lateral Entry & Transfer Admissions (Direct Sem III):\n• Diploma holders (or eligible B.Sc. graduates with Mathematics) with valid JELET/merit rank can join directly in 2nd Year (Semester III).\n• Required documents include all Diploma semester marksheets, provisional/final Diploma certificate, Migration Certificate, and Allotment Letter at the Admissions Desk."
+      ]
+    },
+    {
+      "tag": "university_registration",
+      "category": "Administration",
+      "patterns": [
+        "how to complete university registration",
+        "what is abc id or apaar id",
+        "where to find my university registration number",
+        "anti ragging affidavit for registration",
+        "document verification for 1st year registration",
+        "migration certificate submission last date",
+        "enrollment number vs registration number"
+      ],
+      "responses": [
+        "University Registration & ABC / APAAR ID:\n• Newly admitted students (1st Year & Lateral Entry) must complete University Registration within the first semester by submitting original Migration/Transfer Certificate, Anti-Ragging Affidavit, and Academic Bank of Credits (ABC / APAAR) ID on the ERP.\n• Once approved, your permanent Registration Number appears in your Student ERP profile."
       ]
     },
     {
@@ -114,31 +334,11 @@
         "tuition fee installment options",
         "exam form fees",
         "semester tuition fee details",
-        "online fee payment portal"
+        "online fee payment receipt"
       ],
       "responses": [
-        "Fee Payment & Accounts Desk Info:\n• Semester tuition and exam fees can be paid online via the Student Portal (ERP) or at the Accounts Counter in the Administrative Block.\n• Payment Deadline: Check the latest Notice Board on the portal; late submissions typically incur a weekly late fine after the grace period.\n• Always download the ERP fee receipt—exam admit cards require 'Fee Cleared' status."
+        "Fee Payment & Accounts Desk Info:\n• Semester tuition, hostel, and exam fees can be paid online via the Student ERP (UPI/NetBanking/Card) or at the Accounts Counter (Administrative Block).\n• Late submissions after the due date incur a weekly late fine unless prior installment approval is granted by Accounts.\n• Always save your ERP fee receipt—exam admit cards require 'Fee Cleared' status."
       ]
-    },
-    {
-      "tag": "exam_rules",
-      "category": "Examinations",
-      "patterns": [
-        "what are the exam rules",
-        "minimum attendance required for exam",
-        "how does attendance condonation work",
-        "what happens if i have a backlog",
-        "how to download admit card",
-        "passing marks in semester exam",
-        "where is the examination cell",
-        "medical leave for attendance shortage",
-        "exam attendance requirement",
-        "end semester exam guidelines"
-      ],
-      "responses": [
-        "Examination & Attendance Rules:\n• Minimum 75% attendance is required to appear in End-Semester Examinations.\n• Students with 65%–74% attendance and valid medical documentation may apply for condonation through the CSE HOD and Examination Cell.\n• Passing criteria require clearing both continuous internal evaluation (CIE) and end-semester theory/practical components.\n• Want to test your exact situation? Click 'Check Exam Eligibility' or ask: 'Check my exam eligibility'."
-      ],
-      "quick_action": "eligibility_checker"
     },
     {
       "tag": "scholarship_info",
@@ -151,11 +351,28 @@
         "swami vivekananda scholarship details",
         "cgpa needed for scholarship",
         "national scholarship portal nsp",
-        "scholarship eligibility and documents",
-        "student financial aid scholarship"
+        "student credit card education loan",
+        "oasis or kanyashree scholarship renewal"
       ],
       "responses": [
-        "Scholarships & Financial Aid:\n• University Merit Scholarship: Available for top academic performers with high CGPA, zero active backlogs, and >= 75% attendance.\n• Govt. Schemes: Eligible West Bengal students can apply for SVMCM (Swami Vivekananda Merit-cum-Means) or Oasis/NSP scholarships through the Scholarship Desk in the Admin Block.\n• Bring your latest marksheet, income certificate, bonafide letter, and fee receipt for verification."
+        "Scholarships, Fee Waivers & Education Loans:\n• University Merit Scholarship: Based on entry scores or semester CGPA with zero backlogs and >= 75% attendance.\n• Govt. Schemes: West Bengal SVMCM, Oasis, Kanyashree, National Scholarship Portal (NSP), and Student Credit Card / Education Loan verification are handled at the Scholarship Desk (Admin Block).\n• Carry your latest marksheet, income certificate, bonafide letter, and fee receipt for renewal or fresh verification."
+      ]
+    },
+    {
+      "tag": "refund_withdrawal",
+      "category": "Administration",
+      "patterns": [
+        "how to get caution deposit refund",
+        "security deposit refund after 8th semester",
+        "admission cancellation and fee refund policy",
+        "no dues clearance form for refund",
+        "when is caution money returned",
+        "withdrawal from college process",
+        "caution money refund form",
+        "fee refund after cancelling admission"
+      ],
+      "responses": [
+        "Caution Deposit & Fee Refunds:\n• Caution / Security Deposit is refunded after completing your final semester (Sem VIII) once you submit the No-Dues Clearance Form (signed by Library, Labs, Hostel, and Department) to the Accounts Office.\n• Admission withdrawal refunds follow UGC fee-refund guidelines; submit a written application with original fee receipts at the Admin Block."
       ]
     },
     {
@@ -166,13 +383,14 @@
         "when do classes start and end",
         "tell me about lab schedule",
         "academic calendar and holidays",
-        "where is the semester 5 timetable",
+        "where is my semester timetable",
         "how many hours of classes per week",
         "class routine and timings",
-        "cse timetable schedule"
+        "when do semester breaks start",
+        "holiday list for this semester"
       ],
       "responses": [
-        "Class & Lab Timings:\n• Regular academic hours run Monday to Friday (typically 9:30 AM – 4:30 PM), with select make-up/club sessions on Saturdays.\n• BTS57201A (AI) has 2 Lecture hours + 2 Practical lab hours weekly (60 total allotted hours).\n• Section-wise room allocations and daily timetables are pinned on the CSE Department Notice Board and the Student ERP."
+        "Class Timings & Academic Calendar:\n• Regular classes run Monday–Friday (typically 9:30 AM – 4:30 PM), with select remedial, club, or placement sessions on Saturdays.\n• Section-wise class routines and lab batches for every semester are published on the Student ERP and Departmental Notice Boards.\n• Official holiday lists, mid-sem dates, and semester break schedules are available under 'Academic Calendar' on the ERP."
       ]
     },
     {
@@ -184,12 +402,12 @@
         "does library have ieee or digital journals",
         "library late return fine",
         "how to issue books in central library",
-        "where can i find ai reference textbooks",
-        "central library rules and books",
-        "library card book issue"
+        "book bank facility for semester books",
+        "central library rules and quiet reading room",
+        "library card book renewal"
       ],
       "responses": [
-        "Central Library Services:\n• Open Hours: Monday–Saturday, 8:30 AM – 7:00 PM (extended hours during semester exams).\n• Borrowing Limit: Undergraduate students can borrow up to 4 books for 14 days using their University Smart ID Card.\n• Digital Access: Includes IEEE Xplore, Springer, and e-books (accessible via campus Wi-Fi/portal). Reference books like Russell & Norvig (AI) and Rich & Knight are available in the Reference Section."
+        "Central Library Services (All Semesters):\n• Open Hours: Monday–Saturday, 8:30 AM – 7:00 PM (extended reading room hours during end-semester exams).\n• Borrowing Limit: Students can borrow up to 4 books for 14 days using their University Smart ID Card, plus Semester Book Bank sets where applicable.\n• Digital Resources: IEEE Xplore, Springer, NDLI, and e-books are accessible over campus Wi-Fi/library terminals."
       ]
     },
     {
@@ -201,46 +419,143 @@
         "college bus route and transport",
         "how to apply for hostel accommodation",
         "how to reach campus from barasat station",
-        "hostel fees and rules",
+        "hostel fees and curfew rules",
         "boys and girls hostel details",
-        "university shuttle bus transport"
+        "university shuttle bus pass"
       ],
       "responses": [
-        "Hostel & Campus Transport:\n• Separate on-campus Boys' and Girls' Hostels are available with Wi-Fi, 24x7 security, study rooms, and mess dining.\n• Transport: Dedicated university shuttle/bus services connect Barasat station and major Kolkata/North 24 Parganas routes.\n• Contact the Hostel Warden Office or Transport Desk in the Administrative Block for seat availability and route passes."
+        "Hostel & Campus Transport:\n• Separate on-campus Boys' and Girls' Hostels provide Wi-Fi, 24x7 security, study lounges, laundry, and hygienic mess dining.\n• Transport: Dedicated university shuttle/bus routes connect Barasat station and major Kolkata / North 24 Parganas pick-up points.\n• Visit the Hostel Warden Office or Transport Desk (Admin Block) for room allotment and bus pass registration."
+      ]
+    },
+    {
+      "tag": "wifi_it_support",
+      "category": "Campus Life",
+      "patterns": [
+        "how to connect to campus wifi",
+        "student wifi password and login",
+        "forgot student erp password",
+        "how to get college email id",
+        "moodle or lms login issue",
+        "it helpdesk for portal error",
+        "eduroam or student wifi registration"
+      ],
+      "responses": [
+        "Campus Wi-Fi, ERP & IT Support:\n• Campus Wi-Fi: Register your laptop/phone MAC address using your Student ERP ID or visit the IT Support Desk in the Academic Block.\n• Official College Email & LMS: New students receive institutional email credentials after registration.\n• Forgot ERP/LMS Password? Use 'Forgot Password' on the login page or email IT Helpdesk with your Roll Number and ID Card."
+      ]
+    },
+    {
+      "tag": "canteen_medical_sports",
+      "category": "Campus Life",
+      "patterns": [
+        "where is the cafeteria and food court",
+        "canteen timings and food options",
+        "is there a medical room or doctor on campus",
+        "first aid and ambulance facility",
+        "sports ground gym and indoor games",
+        "can i use basketball court or gym",
+        "atm and stationery shop in campus",
+        "college canteen lunch and breakfast",
+        "campus clinic and medical help",
+        "gymnasium and sports facilities"
+      ],
+      "responses": [
+        "Cafeteria, Medical & Sports Facilities:\n• Cafeteria & Food Court: Open 8:00 AM – 8:00 PM serving affordable meals, snacks, and beverages.\n• Medical / First-Aid Room: Located near the Ground Floor Admin/Hostel corridor with trained medical staff and emergency ambulance support.\n• Sports & Gym: Outdoor grounds (cricket, football, basketball, volleyball), indoor games, and student gym are open during non-class/evening hours with ID card."
+      ]
+    },
+    {
+      "tag": "anti_ragging_grievance",
+      "category": "Campus Life",
+      "patterns": [
+        "how to report ragging or harassment",
+        "anti ragging committee contact",
+        "student grievance redressal portal",
+        "who to contact for safety or bullying complaint",
+        "internal complaints committee icc",
+        "anonymous complaint box college"
+      ],
+      "responses": [
+        "Anti-Ragging & Student Grievance Redressal:\n• The university maintains a strict Zero-Tolerance Anti-Ragging Policy across all hostels and academic blocks.\n• To report any ragging, safety concern, or academic grievance, contact the 24x7 Anti-Ragging Helpline, Proctor/Dean of Student Welfare, or submit a confidential ticket on the Student Grievance Redressal Portal via ERP."
       ]
     },
     {
       "tag": "placements_internships",
       "category": "Placements",
       "patterns": [
-        "how are college placements for cse",
+        "how are college placements",
         "which companies visit for recruitment",
-        "tell me about internship support",
+        "tell me about placement cell training",
         "where is the placement cell",
         "pre placement training and coding classes",
-        "campus recruitment eligibility",
-        "cse placement statistics and companies",
-        "summer internship guidance"
+        "campus recruitment eligibility criteria",
+        "when do placement drives start",
+        "can 3rd year students sit for internships"
       ],
       "responses": [
-        "Training & Placement Cell (T&P):\n• The T&P Cell conducts aptitude, DSA, full-stack, and AI/ML mock interviews starting from Semester V.\n• Students are encouraged to complete summer internships after Sem V/VI and maintain zero backlogs for Tier-1 drives.\n• Visit the Placement Cell (2nd Floor, Admin/Placement Wing) for resume reviews and company registration."
+        "Training & Placement Cell (T&P):\n• Career readiness starts early: aptitude, communication, DSA, and domain bootcamps run across Semesters IV–VII.\n• Summer internship drives open in 3rd Year (Sem V–VI), and full-time campus placement drives begin from Semester VII.\n• Keep zero active backlogs and strong attendance for Tier-1 drives. Visit the Placement Cell (2nd Floor, Admin Wing) for resume reviews."
+      ]
+    },
+    {
+      "tag": "summer_internship_noc",
+      "category": "Placements",
+      "patterns": [
+        "how to get noc for internship",
+        "no objection certificate for summer training",
+        "is summer internship mandatory",
+        "how to submit internship completion certificate",
+        "who signs internship recommendation letter",
+        "industry training credit evaluation"
+      ],
+      "responses": [
+        "Internship NOC & Evaluation:\n• To obtain an Internship No Objection Certificate (NOC), submit your offer letter/company details to your Department Placement Coordinator and HOD at least 5 working days before joining.\n• After completion (usually mandatory after Sem VI/VII), submit your Internship Certificate and Project Report to your faculty mentor for credit evaluation."
+      ]
+    },
+    {
+      "tag": "higher_studies_gate_lor",
+      "category": "Placements",
+      "patterns": [
+        "how to get letter of recommendation lor",
+        "transcripts for masters abroad",
+        "is there gate or cat preparation support",
+        "medium of instruction moi certificate",
+        "faculty recommendation for ms or mtech",
+        "wes verification process",
+        "lor from professor for higher studies",
+        "apply for official academic transcript",
+        "gate coaching and higher education help"
+      ],
+      "responses": [
+        "Higher Studies, LOR & Official Transcripts:\n• Letters of Recommendation (LOR): Request directly from faculty mentors/project guides who taught or supervised you, sharing your CV and target university list 2 weeks in advance.\n• Official Transcripts & Medium of Instruction (MOI) Certificate: Apply at the Examination Cell / Registrar Desk with mark sheet copies and fee receipt."
       ]
     },
     {
       "tag": "faculty_hod_contacts",
       "category": "Administration",
       "patterns": [
-        "how to contact cse hod",
-        "who is my academic mentor",
+        "how to contact my department hod",
+        "who is my class mentor or coordinator",
         "department office contact details",
-        "where do i submit leave application",
         "student helpdesk email or room",
         "faculty cabin location",
-        "cse department hod contact",
-        "mentor cabin and email"
+        "mentor cabin and office hours",
+        "academic advisor contact"
       ],
       "responses": [
-        "CSE Department & Faculty Contacts:\n• CSE HOD Office & Faculty Cabins are located in the CSE Department Wing (Engineering Academic Block, 2nd Floor).\n• For medical leave, attendance queries, or project approvals, first submit your application to your assigned Class Mentor / Batch Coordinator, then route it to the HOD Office.\n• General Student Helpdesk: helpdesk@brainware-campus.edu (editable by Admin)."
+        "Department, Mentor & Faculty Contacts:\n• Each batch across Semesters I–VIII has an assigned Class Mentor and Batch Coordinator.\n• Department Offices & HOD Cabins are located in the Engineering Academic Block (2nd Floor for CSE).\n• For academic approvals or guidance, check your ERP Mentor tab or email helpdesk@brainware-campus.edu."
+      ]
+    },
+    {
+      "tag": "leave_medical_application",
+      "category": "Administration",
+      "patterns": [
+        "how to apply for medical leave",
+        "how to submit leave application",
+        "duty leave for hackathon or sports",
+        "attendance relaxation for college events",
+        "documents needed for sick leave",
+        "where to submit medical certificate"
+      ],
+      "responses": [
+        "Leave & Duty Leave Procedure:\n• Medical Leave: Submit a leave application along with doctor's prescription/fitness certificate to your Class Mentor within 3–5 days of returning.\n• On-Duty (OD) Leave: For hackathons, NSS, or inter-college sports, get pre-approval from the Event Coordinator and HOD so attendance is credited."
       ]
     },
     {
@@ -249,14 +564,28 @@
       "patterns": [
         "i lost my id card what to do",
         "how to get a bonafide certificate",
-        "need character certificate or transcript",
+        "need character certificate or migration",
         "how to apply for duplicate id card",
-        "student portal password reset",
-        "bonafide certificate application",
-        "duplicate student id card"
+        "bonafide certificate for bank or visa",
+        "transfer certificate tc application"
       ],
       "responses": [
-        "Certificates & ID Card Requests:\n• Bonafide / Character Certificate: Submit an online request on the Student ERP or fill the Student Service Form at the Admin Block Counter (processing time: 2–3 working days).\n• Lost ID Card: Report immediately to Security/Admin Desk, submit an application with a duplicate card fee receipt, and collect a replacement within 3–5 days."
+        "Certificates & ID Card Services (All Semesters):\n• Bonafide / Character / Fee Certificate: Request via the Student ERP or Admin Block Student Service Counter (ready in 2–3 working days).\n• Lost Smart ID Card: Report immediately to Security/Admin Desk, pay the duplicate card fee, and collect a new card in 3–5 days.\n• Migration / Transfer Certificate: Apply after clearing final-semester No-Dues."
+      ]
+    },
+    {
+      "tag": "convocation_degree",
+      "category": "Examinations",
+      "patterns": [
+        "when will i get my degree certificate",
+        "provisional degree certificate after 8th sem",
+        "how to register for convocation",
+        "collect original degree certificate",
+        "graduation ceremony date",
+        "final year clearance and degree"
+      ],
+      "responses": [
+        "Provisional & Original Degree / Convocation:\n• Provisional Degree Certificate (PDC) is issued by the Examination Cell once Sem VIII final results are declared and No-Dues are cleared.\n• Original Degree Certificates are awarded at the Annual Convocation (register online via the Convocation Portal) or collected afterward from the Registrar/Exam Cell."
       ]
     },
     {
@@ -268,11 +597,11 @@
         "when is the annual tech fest",
         "ai and robotics club activities",
         "how to join cultural or sports club",
-        "college tech fest and hackathon",
-        "coding club registration"
+        "college tech fest and cultural fest",
+        "nss and social service club"
       ],
       "responses": [
-        "Student Clubs & Technical Societies:\n• Active clubs include the CSE Coding & Competitive Programming Club, AI/ML & Robotics Society, Cyber Security Guild, Cultural Club, Sports Committee, and NSS.\n• Annual hackathons, project expos, and tech fests are held in the Auditorium and CSE Labs—watch the Notice Board for registration links!"
+        "Student Clubs, Fests & Societies (Open to All Semesters):\n• Join the Coding & Competitive Programming Club, AI/ML & Robotics Society, Cyber Security Guild, Entrepreneurship Cell, Cultural Club, Photography Club, Sports Committee, or NSS from Semester I onwards!\n• Annual Tech Fests, Hackathons, and Cultural Fests take place in the Auditorium and Academic Labs—watch the Notice Board for registration links."
       ]
     },
     {
@@ -289,7 +618,7 @@
         "shortest route inside campus"
       ],
       "responses": [
-        "I can calculate the shortest campus route using A* Search! Try asking with two places, like: 'How to go from Main Gate to AI Lab?' or open the Campus Pathfinder card."
+        "I can calculate the shortest campus route using A* Search! Try asking with two places, like: 'How to go from Main Gate to Central Library?' or open the Campus Pathfinder tool."
       ],
       "quick_action": "campus_pathfinder"
     },

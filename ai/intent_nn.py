@@ -79,14 +79,13 @@ class IntentClassifier:
         model = tf.keras.Sequential(
             [
                 tf.keras.layers.Input(shape=(X.shape[1],)),
-                tf.keras.layers.Dense(64, activation="relu"),
-                tf.keras.layers.Dropout(0.3),
-                tf.keras.layers.Dense(32, activation="relu"),
+                tf.keras.layers.Dense(128, activation="relu"),
+                tf.keras.layers.Dropout(0.2),
                 tf.keras.layers.Dense(len(labels), activation="softmax"),
             ]
         )
         model.compile(
-            optimizer=tf.keras.optimizers.Adam(learning_rate=0.008),
+            optimizer=tf.keras.optimizers.Adam(learning_rate=0.01),
             loss="sparse_categorical_crossentropy",
             metrics=["accuracy"],
         )
