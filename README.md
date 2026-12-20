@@ -1,22 +1,63 @@
 # CampusAssist AI — Intelligent College Query & Campus Assistant
 
-**CampusAssist AI** is a self-contained, full-stack web application designed to automate college helpdesk queries, campus navigation, and academic policy checks. It provides a responsive Student Portal for instant assistance and a dedicated Faculty/Admin Portal for content management, notice publishing, and continuous model retraining—operating **100% offline** with no external API dependencies.
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-CampusAssist%20AI-0f766e?style=for-the-badge)](https://campusassist-ai-e0cc.onrender.com)
+[![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![TensorFlow](https://img.shields.io/badge/AI%20Engine-TensorFlow%20MLP-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
+[![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 
-> **Live Project:** [https://campusassist-ai-e0cc.onrender.com](https://campusassist-ai-e0cc.onrender.com)
+**CampusAssist AI** is a self-contained, full-stack web application designed to automate college helpdesk queries, campus navigation, and academic policy checks for students across all semesters. It provides an interactive Student Portal for instant assistance and a dedicated Faculty/Admin Portal for notice publishing, knowledge management, and one-click neural model retraining—operating **100% self-contained** with zero external LLM or API dependencies.
+
+> **Live Website:** [https://campusassist-ai-e0cc.onrender.com](https://campusassist-ai-e0cc.onrender.com)  
+> **Student Chat Portal:** [https://campusassist-ai-e0cc.onrender.com/chat](https://campusassist-ai-e0cc.onrender.com/chat)  
+> **Professor Admin Portal:** [https://campusassist-ai-e0cc.onrender.com/admin](https://campusassist-ai-e0cc.onrender.com/admin)
 
 ---
 
 ## Table of Contents
 
-1. [Live Deployment](#live-deployment)
-2. [Project Report & Presentation](#project-report--presentation)
-3. [Key Capabilities](#key-capabilities)
-4. [System Design & Architecture](#system-design--architecture)
-5. [Request Processing Workflow](#request-processing-workflow)
-6. [Repository Structure](#repository-structure)
-7. [Technology Stack](#technology-stack)
-8. [Installation & Execution](#installation--execution)
-9. [Testing & Model Evaluation](#testing--model-evaluation)
+1. [Project Team & Supervision](#project-team--supervision)
+2. [Live Deployment](#live-deployment)
+3. [Project Report & Presentation](#project-report--presentation)
+4. [Key Capabilities](#key-capabilities)
+5. [System Design & Architecture](#system-design--architecture)
+6. [Request Processing Workflow](#request-processing-workflow)
+7. [Repository Structure](#repository-structure)
+8. [Technology Stack](#technology-stack)
+9. [Installation & Execution](#installation--execution)
+10. [Testing & Model Evaluation](#testing--model-evaluation)
+
+---
+
+## Project Team & Supervision
+
+- **University:** Brainware University — School of Engineering
+- **Department:** Department of Computer Science & Engineering
+- **Program & Course:** B.Tech in Computer Science & Engineering (Semester V — Artificial Intelligence, `BTS57201A`)
+- **Faculty Supervisor:** **ARNAB DAS**
+- **Head of Department (HOD):** **Dr. Avijit Kumar Chaudhuri**
+
+### Group Members
+
+| Sl. No. | Student Name | Student Code | Roll No | Registration No |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | **Sumit Malviya** | `BWU/BTS/24/409` | `24103070373` | `24103004276` |
+| 2 | **Karn Navneet** | `BWU/BTS/24/398` | `24103070363` | `24103004266` |
+| 3 | **Kaushik Sharma** | `BWU/BTS/24/412` | `24103070376` | `24103004279` |
+| 4 | **Rayan Das** | `BWU/BTS/24/379` | `24103070347` | `24103004249` |
+
+---
+
+## Live Deployment
+
+The application is deployed and publicly accessible on Render:
+
+| Portal | Description | Live URL |
+| :--- | :--- | :--- |
+| **Landing Page** | Interactive overview, live AI telemetry, and quick navigation | [https://campusassist-ai-e0cc.onrender.com](https://campusassist-ai-e0cc.onrender.com) |
+| **Student Chat Portal** | Natural-language Q&A, campus pathfinder, and eligibility advisor | [https://campusassist-ai-e0cc.onrender.com/chat](https://campusassist-ai-e0cc.onrender.com/chat) |
+| **Professor Admin Portal** | Notice publishing, FAQ editor, query resolution, and retraining | [https://campusassist-ai-e0cc.onrender.com/admin](https://campusassist-ai-e0cc.onrender.com/admin) |
+
+> **Note:** On Render's free tier, the service may spin down after inactivity; the first request after sleep can take ~30–50 seconds to wake up.
 
 ---
 
@@ -33,17 +74,17 @@
 
 ## Key Capabilities
 
-- **Interactive Landing & Student Chat Portal (`/`, `/chat`):** Allows students to ask academic, administrative, and campus questions in natural language, inspect live AI reasoning confidence, and access quick-action tools.
+- **Interactive Landing & Student Chat Portal (`/`, `/chat`):** Allows students from all semesters to ask academic, administrative, examination, fee, scholarship, and campus questions in natural language, inspect live AI reasoning confidence, and use quick-action tools.
 - **Shortest-Path Campus Navigator:** Computes optimal walking routes across campus buildings using the **A\* Search** algorithm with Euclidean distance heuristics and benchmarks node exploration against **Breadth-First Search (BFS)**.
 - **Rule-Based Eligibility Advisor:** Evaluates semester examination eligibility using a deterministic **Forward-Chaining Rule Engine** across attendance percentage, medical documentation, and fee clearance status.
 - **Neural Intent Classification & Typo Recovery:** Combines a **TensorFlow Multi-Layer Perceptron (MLP)** with word and character n-gram TF-IDF features and **Fuzzy Logic** string/token matching to handle spelling mistakes and informal phrasing.
-- **Faculty Administration Portal (`/admin`):** Enables authorized faculty (`professor` / `brainware123` by default) to publish notices, manage FAQ intents, resolve low-confidence unanswered student queries, view usage analytics, and retrain the neural model in one click.
+- **Faculty Administration Portal (`/admin`):** Enables authorized faculty to publish notices, manage FAQ intents, resolve low-confidence unanswered student queries, monitor analytics, and retrain the neural model in one click.
 
 ---
 
 ## System Design & Architecture
 
-The application follows a **three-tier modular architecture** separating the offline frontend interface, the FastAPI orchestration/AI service layer, and the hybrid JSON + SQLite storage layer.
+The application follows a **three-tier modular architecture** separating the frontend interface, the FastAPI orchestration and AI service layer, and the hybrid JSON + SQLite persistence layer.
 
 ```mermaid
 flowchart TD
@@ -54,7 +95,7 @@ flowchart TD
     end
 
     subgraph API["Application Layer (FastAPI - app.py)"]
-        AUTH["Bearer Session Auth"]
+        AUTH["Bearer Session Auth & Rate Limiting"]
         ROUTES["REST API Endpoints (/api/*)"]
     end
 
@@ -121,8 +162,11 @@ flowchart TD
 ```text
 ai-chatbot-for-college-queries/
 ├── app.py                     # FastAPI application entry point and REST endpoints
-├── requirements.txt           # Top-level Python package dependencies
-├── README.md                  # System documentation and setup guide
+├── requirements.txt           # Full Python dependencies for local development
+├── requirements-render.txt    # Lightweight CPU-optimized dependencies for cloud deployment
+├── render.yaml                # Render web service configuration
+├── Dockerfile                 # Container image definition
+├── README.md                  # Project documentation, team details, and setup guide
 ├── ai/                        # Modular AI and reasoning engines
 │   ├── __init__.py
 │   ├── agent.py               # Central agent pipeline and routing logic
@@ -135,7 +179,7 @@ ai-chatbot-for-college-queries/
 │   ├── campus_graph.json      # Campus building coordinates, edges, and aliases
 │   ├── rules.json             # Prioritized examination and scholarship policy rules
 │   └── db.py                  # SQLite initialization, auth, notices, and analytics
-├── static/                    # Offline-ready frontend interface
+├── static/                    # Self-contained frontend interface
 │   ├── welcome.html           # Landing page with interactive feature cards
 │   ├── index.html             # Student chat portal, modals, and inspector panel
 │   ├── admin.html             # Faculty administration dashboard
@@ -159,11 +203,14 @@ ai-chatbot-for-college-queries/
 
 ## Technology Stack
 
-- **Backend Framework:** FastAPI, Uvicorn, Pydantic
-- **Machine Learning & Math:** TensorFlow / Keras, Scikit-learn (TF-IDF, Stratified K-Fold), NumPy
-- **Database:** SQLite3 (Python standard library)
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript, Inline SVG Animations (zero external CDN dependencies)
-- **Testing & Visualization:** Pytest, HTTPX, Matplotlib
+| Layer | Technologies |
+| :--- | :--- |
+| **Backend Framework** | FastAPI, Uvicorn, Pydantic |
+| **Machine Learning & Math** | TensorFlow / Keras, Scikit-learn (TF-IDF, Stratified K-Fold), NumPy |
+| **Search & Symbolic AI** | A\* Search, Breadth-First Search (BFS), Forward-Chaining Rule Engine, Fuzzy Logic |
+| **Database & Storage** | SQLite3 (Python standard library), JSON Knowledge Base |
+| **Frontend Interface** | HTML5, CSS3, Vanilla JavaScript, Inline SVG Animations (zero external CDNs) |
+| **Testing & Visualization** | Pytest, HTTPX, Matplotlib |
 
 ---
 
@@ -197,22 +244,10 @@ pip install -r requirements.txt
 uvicorn app:app --reload
 ```
 
-### 4. Access the Portals
+### 4. Access Locally
 - **Landing Page:** `http://127.0.0.1:8000`
 - **Student Chat Portal:** `http://127.0.0.1:8000/chat`
 - **Professor Admin Portal:** `http://127.0.0.1:8000/admin` (Local default credentials: `professor` / `brainware123`, configurable via `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and `ADMIN_SALT` environment variables)
-
----
-
-## Live Deployment
-
-**CampusAssist AI** is live and hosted on Render:
-
-- **Live Website (Landing Page):** https://campusassist-ai-e0cc.onrender.com
-- **Student Chat Portal:** https://campusassist-ai-e0cc.onrender.com/chat
-- **Professor Admin Portal:** https://campusassist-ai-e0cc.onrender.com/admin
-
-> **Note:** On Render's free tier, the service may spin down after inactivity; the first request after sleep can take ~30–50 seconds to wake up.
 
 ---
 
@@ -229,5 +264,6 @@ python evaluation/evaluate_model.py
 ```
 
 ### Evaluation Artifacts
+
 ![Training Accuracy and Loss Curves](evaluation/outputs/training_curves.png)
 ![5-Fold Cross-Validation Confusion Matrix](evaluation/outputs/confusion_matrix.png)
