@@ -1,0 +1,12 @@
+.venv/
+venv/
+.git/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/college.db
+data/model_artifacts/
+docs/CampusAssist_AI_Project_Report.docx
+docs/CampusAssist_AI_Project_Report.pdf
+docs/CampusAssist_AI_Presentation.pptx
+docs/CampusAssist_AI_Presentation.pdf
