@@ -179,7 +179,18 @@ uvicorn app:app --reload
 ### 4. Access the Portals
 - **Landing Page:** `http://127.0.0.1:8000`
 - **Student Chat Portal:** `http://127.0.0.1:8000/chat`
-- **Professor Admin Portal:** `http://127.0.0.1:8000/admin` (Default credentials: `professor` / `brainware123`, configurable via `ADMIN_USERNAME` and `ADMIN_PASSWORD` environment variables)
+- **Professor Admin Portal:** `http://127.0.0.1:8000/admin` (Local default credentials: `professor` / `brainware123`, configurable via `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and `ADMIN_SALT` environment variables)
+
+---
+
+## Cloud Deployment (Render.com)
+
+This repository includes a production-ready [render.yaml](render.yaml) Blueprint and lightweight [requirements-render.txt](requirements-render.txt) (`tensorflow-cpu`, single-worker tuning, `/health` check, disabled Swagger docs in cloud mode, HTTP security headers, and brute-force login protection).
+
+1. Sign in to [Render.com](https://render.com) with your GitHub account.
+2. Click **New + → Blueprint** and select `Mjlonir29/ai-chatbot-for-college-queries`.
+3. Render automatically creates the `campusassist-ai` web service and auto-generates secure `ADMIN_PASSWORD` and `ADMIN_SALT` values.
+4. Retrieve your generated `ADMIN_PASSWORD` in **Render Dashboard → Environment** to sign in at `/admin`.
 
 ---
 

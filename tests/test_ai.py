@@ -89,6 +89,12 @@ def test_chat_pipeline_all_modules() -> None:
 
 
 def test_professor_auth_and_overview() -> None:
+    health = client.get("/health")
+    assert health.status_code == 200
+    assert health.json() == {"status": "ok"}
+    assert health.headers.get("x-content-type-options") == "nosniff"
+    assert health.headers.get("x-frame-options") == "SAMEORIGIN"
+
     bad = client.post("/api/admin/login", json={"username": "professor", "password": "wrong"})
     assert bad.status_code == 401
 
@@ -99,3 +105,11 @@ def test_professor_auth_and_overview() -> None:
     ov = client.get("/api/admin/overview", headers={"Authorization": f"Bearer {token}"})
     assert ov.status_code == 200
     assert "analytics" in ov.json()
+
+
+def test_login_rate_limiting() -> None:
+    for _ in range(5):
+        resp = client.post("/api/admin/login", json={"username": "professor", "password": "bad_password"})
+        assert resp.status_code in (401, 429)
+    locked = client.post("/api/admin/login", json={"username": "professor", "password": "bad_password"})
+    assert locked.status_code == 429

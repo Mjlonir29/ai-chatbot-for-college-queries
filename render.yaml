@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: campusassist-ai
+    runtime: python
+    plan: free
+    healthCheckPath: /health
+    buildCommand: >-
+      pip install --upgrade pip &&
+      pip install -r requirements-render.txt &&
+      python -c "from pathlib import Path; from ai.agent import CampusAgent; CampusAgent(Path('.'))"
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT --workers 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: TF_CPP_MIN_LOG_LEVEL
+        value: "2"
+      - key: TF_ENABLE_ONEDNN_OPTS
+        value: "0"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: TF_NUM_INTRAOP_THREADS
+        value: "1"
+      - key: TF_NUM_INTEROP_THREADS
+        value: "1"
+      - key: MALLOC_ARENA_MAX
+        value: "2"
+      - key: ADMIN_USERNAME
+        value: professor
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: ADMIN_SALT
+        generateValue: true

@@ -30,8 +30,9 @@ DEFAULT_NOTICES = [
 ]
 
 
-def _hash_password(password: str, salt: str = "campusassist_salt") -> str:
-    return hashlib.sha256(f"{salt}:{password}".encode("utf-8")).hexdigest()
+def _hash_password(password: str, salt: str | None = None) -> str:
+    effective_salt = salt or os.getenv("ADMIN_SALT", "campusassist_salt")
+    return hashlib.sha256(f"{effective_salt}:{password}".encode("utf-8")).hexdigest()
 
 
 def get_connection() -> sqlite3.Connection:
@@ -82,16 +83,24 @@ def init_db() -> None:
             """
         )
 
-        # Seed default professor login (configurable via env vars)
-        default_user = os.getenv("ADMIN_USERNAME", "professor")
-        default_pass = os.getenv("ADMIN_PASSWORD", "brainware123")
+        # Seed or sync professor login (when ADMIN_PASSWORD is set in env, always sync it)
+        default_user = os.getenv("ADMIN_USERNAME", "professor").strip() or "professor"
+        env_pass = os.getenv("ADMIN_PASSWORD")
+        default_pass = env_pass if env_pass else "brainware123"
+        pw_hash = _hash_password(default_pass)
+
         existing_admin = conn.execute(
             "SELECT username FROM admin_users WHERE username = ?", (default_user,)
         ).fetchone()
         if not existing_admin:
             conn.execute(
                 "INSERT INTO admin_users (username, password_hash, display_name) VALUES (?, ?, ?)",
-                (default_user, _hash_password(default_pass), "Prof. Admin (CSE)"),
+                (default_user, pw_hash, "Prof. Admin (CSE)"),
+            )
+        elif env_pass:
+            conn.execute(
+                "UPDATE admin_users SET password_hash = ? WHERE username = ?",
+                (pw_hash, default_user),
             )
 
         # Seed sample notices once if table is empty

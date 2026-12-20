@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import os
 import secrets
+import time
+from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -16,17 +19,34 @@ from data import db
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
+IS_CLOUD = os.getenv("RENDER", "").lower() == "true"
 
 app = FastAPI(
     title="CampusAssist AI — College Query Chatbot",
-    description="Syllabus-aligned AI Chatbot (BTS57201A) with Student Chat & Professor Admin Portal",
+    description="Intelligent College Query & Campus Assistant with Student Chat & Professor Admin Portal",
     version="1.0.0",
+    docs_url=None if IS_CLOUD else "/docs",
+    redoc_url=None if IS_CLOUD else "/redoc",
 )
 
 agent = CampusAgent(BASE_DIR)
 
-# Simple in-memory session store for Professor Admin logins
-ACTIVE_SESSIONS: dict[str, dict[str, str]] = {}
+# In-memory session store with TTL (8 hours) & login brute-force protection
+SESSION_TTL_SECONDS = 8 * 3600
+MAX_ACTIVE_SESSIONS = 100
+ACTIVE_SESSIONS: dict[str, dict[str, Any]] = {}
+FAILED_LOGINS: dict[str, list[float]] = defaultdict(list)
+LOGIN_WINDOW_SECONDS = 300
+MAX_LOGIN_ATTEMPTS = 5
+
+
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "SAMEORIGIN"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    return response
 
 
 # --- Request Schemas ---
@@ -46,8 +66,8 @@ class NavigateRequest(BaseModel):
 
 
 class LoginRequest(BaseModel):
-    username: str
-    password: str
+    username: str = Field(..., min_length=1, max_length=80)
+    password: str = Field(..., min_length=1, max_length=128)
 
 
 class IntentUpsertRequest(BaseModel):
@@ -73,14 +93,28 @@ class ResolveUnansweredRequest(BaseModel):
 
 
 # --- Auth Helper ---
+def _prune_sessions() -> None:
+    now = time.time()
+    expired = [tok for tok, data in ACTIVE_SESSIONS.items() if data.get("expires_at", 0) < now]
+    for tok in expired:
+        ACTIVE_SESSIONS.pop(tok, None)
+
+
 def require_admin(authorization: str | None = Header(default=None)) -> dict[str, str]:
+    _prune_sessions()
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Professor authentication required.")
     token = authorization.removeprefix("Bearer ").strip()
-    user = ACTIVE_SESSIONS.get(token)
-    if not user:
+    session = ACTIVE_SESSIONS.get(token)
+    if not session:
         raise HTTPException(status_code=401, detail="Session expired. Please log in again.")
-    return user
+    return {"username": session["username"], "display_name": session["display_name"]}
+
+
+# --- Health Check (for Render.com & uptime monitoring) ---
+@app.get("/health")
+def health_check() -> dict[str, str]:
+    return {"status": "ok"}
 
 
 # --- Static UI Routes ---
@@ -144,12 +178,35 @@ def public_notices() -> dict[str, Any]:
 
 # --- Professor / Admin Endpoints ---
 @app.post("/api/admin/login")
-def admin_login(req: LoginRequest) -> dict[str, str]:
+def admin_login(req: LoginRequest, request: Request) -> dict[str, str]:
+    client_ip = request.client.host if request.client else "unknown"
+    now = time.time()
+    recent_failures = [t for t in FAILED_LOGINS[client_ip] if now - t < LOGIN_WINDOW_SECONDS]
+    FAILED_LOGINS[client_ip] = recent_failures
+
+    if len(recent_failures) >= MAX_LOGIN_ATTEMPTS:
+        raise HTTPException(
+            status_code=429,
+            detail="Too many failed login attempts. Please try again in 5 minutes.",
+        )
+
     user = db.verify_admin(req.username.strip(), req.password)
     if not user:
+        FAILED_LOGINS[client_ip].append(now)
         raise HTTPException(status_code=401, detail="Invalid username or password.")
-    token = secrets.token_urlsafe(24)
-    ACTIVE_SESSIONS[token] = user
+
+    FAILED_LOGINS.pop(client_ip, None)
+    _prune_sessions()
+    if len(ACTIVE_SESSIONS) >= MAX_ACTIVE_SESSIONS:
+        oldest_token = next(iter(ACTIVE_SESSIONS))
+        ACTIVE_SESSIONS.pop(oldest_token, None)
+
+    token = secrets.token_urlsafe(32)
+    ACTIVE_SESSIONS[token] = {
+        "username": user["username"],
+        "display_name": user["display_name"],
+        "expires_at": now + SESSION_TTL_SECONDS,
+    }
     return {"token": token, "display_name": user["display_name"], "username": user["username"]}
 
 
