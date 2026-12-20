@@ -6,13 +6,25 @@
 
 ## Table of Contents
 
-1. [Key Capabilities](#key-capabilities)
-2. [System Design & Architecture](#system-design--architecture)
-3. [Request Processing Workflow](#request-processing-workflow)
-4. [Repository Structure](#repository-structure)
-5. [Technology Stack](#technology-stack)
-6. [Installation & Execution](#installation--execution)
-7. [Testing & Model Evaluation](#testing--model-evaluation)
+1. [Project Report & Presentation](#project-report--presentation)
+2. [Key Capabilities](#key-capabilities)
+3. [System Design & Architecture](#system-design--architecture)
+4. [Request Processing Workflow](#request-processing-workflow)
+5. [Repository Structure](#repository-structure)
+6. [Technology Stack](#technology-stack)
+7. [Installation & Execution](#installation--execution)
+8. [Testing & Model Evaluation](#testing--model-evaluation)
+
+---
+
+## Project Report & Presentation
+
+| Document | Format | Link |
+| :--- | :--- | :--- |
+| **Complete B.Tech Project Report (34 Pages)** | PDF (Print-Ready) | [CampusAssist_AI_Project_Report.pdf](docs/CampusAssist_AI_Project_Report.pdf) |
+| **Complete B.Tech Project Report (Editable)** | Microsoft Word (`.docx`) | [CampusAssist_AI_Project_Report.docx](docs/CampusAssist_AI_Project_Report.docx) |
+| **Project Presentation (10 Slides)** | PDF Preview | [CampusAssist_AI_Presentation.pdf](docs/CampusAssist_AI_Presentation.pdf) |
+| **Project Presentation (Editable)** | PowerPoint (`.pptx`) | [CampusAssist_AI_Presentation.pptx](docs/CampusAssist_AI_Presentation.pptx) |
 
 ---
 
@@ -130,6 +142,12 @@ ai-chatbot-for-college-queries/
 ├── evaluation/                # Offline evaluation and visualization scripts
 │   ├── evaluate_model.py      # 5-fold cross-validation and plot generator
 │   └── outputs/               # Accuracy/loss curves, confusion matrix, and report
+├── docs/                      # Formatted project report, presentation slides & diagrams
+│   ├── CampusAssist_AI_Project_Report.pdf
+│   ├── CampusAssist_AI_Project_Report.docx
+│   ├── CampusAssist_AI_Presentation.pdf
+│   ├── CampusAssist_AI_Presentation.pptx
+│   └── assets/                # Architecture diagrams, screenshots & slide graphics
 └── tests/
     └── test_ai.py             # Automated unit and API integration tests
 ```
