@@ -2,18 +2,21 @@
 
 **CampusAssist AI** is a self-contained, full-stack web application designed to automate college helpdesk queries, campus navigation, and academic policy checks. It provides a responsive Student Portal for instant assistance and a dedicated Faculty/Admin Portal for content management, notice publishing, and continuous model retraining—operating **100% offline** with no external API dependencies.
 
+> **Live Project:** [https://campusassist-ai-e0cc.onrender.com](https://campusassist-ai-e0cc.onrender.com)
+
 ---
 
 ## Table of Contents
 
-1. [Project Report & Presentation](#project-report--presentation)
-2. [Key Capabilities](#key-capabilities)
-3. [System Design & Architecture](#system-design--architecture)
-4. [Request Processing Workflow](#request-processing-workflow)
-5. [Repository Structure](#repository-structure)
-6. [Technology Stack](#technology-stack)
-7. [Installation & Execution](#installation--execution)
-8. [Testing & Model Evaluation](#testing--model-evaluation)
+1. [Live Deployment](#live-deployment)
+2. [Project Report & Presentation](#project-report--presentation)
+3. [Key Capabilities](#key-capabilities)
+4. [System Design & Architecture](#system-design--architecture)
+5. [Request Processing Workflow](#request-processing-workflow)
+6. [Repository Structure](#repository-structure)
+7. [Technology Stack](#technology-stack)
+8. [Installation & Execution](#installation--execution)
+9. [Testing & Model Evaluation](#testing--model-evaluation)
 
 ---
 
@@ -201,14 +204,15 @@ uvicorn app:app --reload
 
 ---
 
-## Cloud Deployment (Render.com)
+## Live Deployment
 
-This repository includes a production-ready [render.yaml](render.yaml) Blueprint and lightweight [requirements-render.txt](requirements-render.txt) (`tensorflow-cpu`, single-worker tuning, `/health` check, disabled Swagger docs in cloud mode, HTTP security headers, and brute-force login protection).
+**CampusAssist AI** is live and hosted on Render:
 
-1. Sign in to [Render.com](https://render.com) with your GitHub account.
-2. Click **New + → Blueprint** and select `Mjlonir29/ai-chatbot-for-college-queries`.
-3. Render automatically creates the `campusassist-ai` web service and auto-generates secure `ADMIN_PASSWORD` and `ADMIN_SALT` values.
-4. Retrieve your generated `ADMIN_PASSWORD` in **Render Dashboard → Environment** to sign in at `/admin`.
+- **Live Website (Landing Page):** https://campusassist-ai-e0cc.onrender.com
+- **Student Chat Portal:** https://campusassist-ai-e0cc.onrender.com/chat
+- **Professor Admin Portal:** https://campusassist-ai-e0cc.onrender.com/admin
+
+> **Note:** On Render's free tier, the service may spin down after inactivity; the first request after sleep can take ~30–50 seconds to wake up.
 
 ---
 
