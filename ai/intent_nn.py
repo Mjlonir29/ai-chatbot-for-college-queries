@@ -1,4 +1,4 @@
-"""Module IV: Simple TensorFlow Multi-Layer Perceptron (MLP) Intent Classifier."""
+"""Module IV: Thread-Safe TensorFlow Multi-Layer Perceptron (MLP) + OOD Cosine Guard."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.pipeline import FeatureUnion
 import tensorflow as tf
 
@@ -64,7 +65,6 @@ def _split_train_val(intents: list[dict[str, Any]]) -> tuple[list[str], list[int
         idx = labels.index(tag)
         if len(patterns) >= 3:
             val_count = max(1, len(patterns) // 5)
-            # Hold out deterministic evenly-spaced items
             val_positions = {len(patterns) - 1 - i * 2 for i in range(val_count) if len(patterns) - 1 - i * 2 >= 1}
             for i, pattern in enumerate(patterns):
                 if i in val_positions:
@@ -145,7 +145,7 @@ def _eval_accuracy(
 class IntentClassifier:
     """
     Thread-safe TensorFlow Neural Network (TF-IDF -> Dense(128) -> Dropout -> Softmax)
-    supporting autonomous accuracy-guarded self-retraining.
+    paired with TF-IDF pattern cosine OOD calibration and accuracy-guarded retraining.
     """
 
     def __init__(self, artifacts_dir: Path) -> None:
@@ -159,6 +159,30 @@ class IntentClassifier:
         self.model: tf.keras.Model | None = None
         self.labels: list[str] = []
         self.last_metrics: dict[str, Any] = {}
+        self._pattern_matrix: Any = None
+        self._pattern_label_indices: np.ndarray | None = None
+
+    def _rebuild_pattern_index(self, intents: list[dict[str, Any]]) -> None:
+        if self.vectorizer is None or not self.labels:
+            self._pattern_matrix = None
+            self._pattern_label_indices = None
+            return
+        texts, y_indices, labels = _extract_dataset(intents)
+        if not texts:
+            self._pattern_matrix = None
+            self._pattern_label_indices = None
+            return
+        label_to_self = {lbl: idx for idx, lbl in enumerate(self.labels)}
+        filtered_texts: list[str] = []
+        filtered_idx: list[int] = []
+        for t, yi in zip(texts, y_indices):
+            tag = labels[yi]
+            if tag in label_to_self:
+                filtered_texts.append(t)
+                filtered_idx.append(label_to_self[tag])
+        if filtered_texts:
+            self._pattern_matrix = self.vectorizer.transform(filtered_texts)
+            self._pattern_label_indices = np.array(filtered_idx, dtype="int32")
 
     def train(self, intents: list[dict[str, Any]], epochs: int = 90) -> dict[str, Any]:
         """Train the TensorFlow MLP classifier on the current intents JSON."""
@@ -166,7 +190,6 @@ class IntentClassifier:
         if len(labels) < 2:
             raise ValueError("Need at least 2 intents with patterns to train the classifier.")
 
-        # Also measure out-of-sample holdout validation accuracy cleanly
         tr_x, tr_y, va_x, va_y, split_labels = _split_train_val(intents)
         val_acc = 100.0
         if va_x:
@@ -190,6 +213,7 @@ class IntentClassifier:
             self.vectorizer = vectorizer
             self.model = model
             self.last_metrics = metrics
+            self._rebuild_pattern_index(intents)
             self._save_artifacts()
         return metrics
 
@@ -218,13 +242,19 @@ class IntentClassifier:
             active_model = self.model
             active_vec = self.vectorizer
             active_labels = list(self.labels)
-            prev_val = _eval_accuracy(active_model, active_vec, active_labels, split_labels, va_x, va_y) if va_x else float(self.last_metrics.get("val_accuracy", 0.0))
+            prev_val = (
+                _eval_accuracy(active_model, active_vec, active_labels, split_labels, va_x, va_y)
+                if va_x
+                else float(self.last_metrics.get("val_accuracy", 0.0))
+            )
 
-        # Train candidate on train split outside lock so live inference never blocks
         cand_vec, cand_model, split_train_acc, _ = _fit_mlp(tr_x, tr_y, len(split_labels), epochs=max(65, epochs - 10))
-        cand_val = _eval_accuracy(cand_model, cand_vec, split_labels, split_labels, va_x, va_y) if va_x else round(split_train_acc * 100, 2)
+        cand_val = (
+            _eval_accuracy(cand_model, cand_vec, split_labels, split_labels, va_x, va_y)
+            if va_x
+            else round(split_train_acc * 100, 2)
+        )
 
-        # Accuracy guard check
         guard_floor = max(65.0, prev_val - max_drop_pct) if prev_val > 0 else 65.0
         if cand_val < guard_floor:
             return {
@@ -236,7 +266,6 @@ class IntentClassifier:
                 "metrics": self.last_metrics,
             }
 
-        # Guard passed -> train full dataset model and swap atomically
         full_texts, full_y, full_labels = _extract_dataset(intents)
         full_vec, full_model, full_acc, full_loss = _fit_mlp(full_texts, full_y, len(full_labels), epochs=epochs)
         vocab_size = int(full_vec.transform([full_texts[0]]).shape[1])
@@ -255,6 +284,7 @@ class IntentClassifier:
             self.vectorizer = full_vec
             self.model = full_model
             self.last_metrics = new_metrics
+            self._rebuild_pattern_index(intents)
             self._save_artifacts()
 
         return {
@@ -296,6 +326,7 @@ class IntentClassifier:
                             self.vectorizer = pickle.load(f)
                         self.labels = saved_labels
                         self.last_metrics = meta.get("metrics", {})
+                        self._rebuild_pattern_index(intents)
                     return self.last_metrics
             except Exception:
                 pass
@@ -303,26 +334,45 @@ class IntentClassifier:
         return self.train(intents)
 
     def predict(self, query: str) -> list[tuple[str, float]]:
-        """Return intents ranked by Neural Network softmax probability (thread-safe)."""
+        """
+        Return intents ranked by OOD-calibrated Neural Network probability (thread-safe).
+        Dampens closed-world Softmax spikes when query cosine similarity to an intent's
+        known training patterns is too weak (prevents single-word traps like 'good' -> greeting 99%).
+        """
         with self._lock:
             if self.model is None or self.vectorizer is None:
                 raise RuntimeError("IntentClassifier is not trained or loaded yet.")
             model = self.model
             vectorizer = self.vectorizer
             labels = list(self.labels)
+            pattern_matrix = self._pattern_matrix
+            pattern_label_indices = self._pattern_label_indices
 
             word_tfidf = vectorizer.transformer_list[0][1]
             if float(word_tfidf.transform([query.lower()]).sum()) == 0.0:
                 return [(lbl, 0.0) for lbl in labels]
 
-            vec = vectorizer.transform([query.lower()]).toarray().astype("float32")
+            sparse_vec = vectorizer.transform([query.lower()])
+            vec = sparse_vec.toarray().astype("float32")
             if float(np.sum(vec)) == 0.0:
                 return [(lbl, 0.0) for lbl in labels]
 
-            probs = model.predict(vec, verbose=0)[0]
-            ranked = sorted(
-                [(labels[i], float(probs[i])) for i in range(len(labels))],
-                key=lambda x: x[1],
-                reverse=True,
-            )
-            return ranked
+            raw_probs = model.predict(vec, verbose=0)[0]
+
+            # Out-of-Distribution (OOD) Cosine Guard per class
+            calibrated: list[tuple[str, float]] = []
+            if pattern_matrix is not None and pattern_label_indices is not None:
+                sims = cosine_similarity(sparse_vec, pattern_matrix)[0]
+                for i, lbl in enumerate(labels):
+                    mask = pattern_label_indices == i
+                    max_cos = float(np.max(sims[mask])) if np.any(mask) else 0.0
+                    p = float(raw_probs[i])
+                    if max_cos < 0.28:
+                        # Linear dampening for weak semantic matches so unrelated queries don't hit 99%
+                        p *= max(0.0, max_cos / 0.34)
+                    calibrated.append((lbl, p))
+            else:
+                calibrated = [(labels[i], float(raw_probs[i])) for i in range(len(labels))]
+
+            calibrated.sort(key=lambda x: x[1], reverse=True)
+            return calibrated

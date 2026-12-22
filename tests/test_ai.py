@@ -207,3 +207,24 @@ def test_accuracy_guarded_classifier_training(tmp_path: Path) -> None:
     guarded = clf.train_with_guard(sample_intents, epochs=45)
     assert guarded["promoted"] is True
     assert guarded["val_accuracy"] >= 65.0
+
+
+def test_health_wellness_and_ood_guard() -> None:
+    # Real user sentence from bug report must route to health/medical leave, NOT greeting
+    res_health = client.post("/api/chat", json={"message": "my health is not good"})
+    assert res_health.status_code == 200
+    h = res_health.json()
+    assert h["intent"] == "leave_medical_application"
+    assert h["decision_tier"] == "confident"
+    assert "Medical" in h["reply"] or "medical" in h["reply"]
+
+    # Exam stress query
+    res_stress = client.post("/api/chat", json={"message": "i am stressed about exams"})
+    assert res_stress.status_code == 200
+    assert res_stress.json()["intent"] == "study_exam_stress_support"
+
+    # OOD sentence containing the word "good" and "not" must NOT hijack to greeting
+    res_ood = client.post("/api/chat", json={"message": "my quantum banana engine is not good today"})
+    assert res_ood.status_code == 200
+    assert res_ood.json()["intent"] != "greeting"
+    assert res_ood.json()["decision_tier"] in ("unknown", "ambiguous")

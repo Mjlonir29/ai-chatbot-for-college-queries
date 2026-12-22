@@ -545,18 +545,27 @@
     },
     {
       "tag": "leave_medical_application",
-      "category": "Administration",
+      "category": "Student Care & Leave",
       "patterns": [
         "how to apply for medical leave",
         "how to submit leave application",
         "duty leave for hackathon or sports",
         "attendance relaxation for college events",
         "documents needed for sick leave",
-        "where to submit medical certificate"
+        "where to submit medical certificate",
+        "my health is not good",
+        "i am not feeling well",
+        "i am sick today",
+        "i have fever and headache",
+        "feeling unwell unable to attend class",
+        "doctor advised rest for illness",
+        "sick leave procedure if unwell"
       ],
       "responses": [
-        "Leave & Duty Leave Procedure:\n• Medical Leave: Submit a leave application along with doctor's prescription/fitness certificate to your Class Mentor within 3–5 days of returning.\n• On-Duty (OD) Leave: For hackathons, NSS, or inter-college sports, get pre-approval from the Event Coordinator and HOD so attendance is credited."
-      ]
+        "I'm sorry to hear you're not feeling well—please take rest and look after your health first!\n\nHere is what you can do at Brainware University:\n• **On-Campus Medical Care:** If you are on campus right now, visit the **Medical & First-Aid Room** (ground floor near Admin/Hostel corridor) for immediate nurse/doctor assistance.\n• **Medical Leave Application:** Submit a brief leave application with your **doctor's prescription or medical/fitness certificate** to your Class Mentor within 3–5 days of returning.\n• **Attendance Protection:** If missed classes bring your attendance into **65%–74%**, Brainware permits **Medical Condonation** for end-semester exams when valid medical proof is submitted.\n\nWould you like me to check your attendance eligibility or show you how to contact your Class Mentor?",
+        "Take care of yourself—your health comes first!\n\nQuick steps when you're unwell:\n1. **First Aid / Clinic:** Visit the Campus Medical Room near the Admin/Hostel block if you need immediate care.\n2. **Notify Mentor:** Keep your **doctor's prescription/medical certificate** safe and submit it to your Class Mentor/Department Office within 3–5 days.\n3. **Exam Safety:** Even if your attendance drops between **65% and 74%**, valid medical documentation keeps you eligible under **Medical Condonation**.\n\nTell me your current attendance % anytime if you want me to evaluate the exact rule for you."
+      ],
+      "quick_action": "eligibility_checker"
     },
     {
       "tag": "id_card_bonafide",
@@ -638,6 +647,38 @@
         "Let's check your exam eligibility using our Policy Rule Engine! Use the interactive Eligibility Checker below—or tell me your attendance percentage (e.g., 'attendance 68 medical yes fees paid')."
       ],
       "quick_action": "eligibility_checker"
+    },
+    {
+      "tag": "study_exam_stress_support",
+      "category": "Student Care & Academics",
+      "patterns": [
+        "i am stressed about exams",
+        "feeling overwhelmed with semester studies",
+        "how to prepare for semester exams",
+        "scared of failing internal exam",
+        "help me plan my exam preparation",
+        "too much syllabus how to study fast",
+        "failed internal test what should i do"
+      ],
+      "responses": [
+        "Take a deep breath—you've got plenty of options to turn things around!\n\nHere is a practical Brainware exam game plan:\n• **Prioritize Core Modules:** Focus on the highest-weightage modules and previous university question papers from your ERP / Central Library.\n• **Internal Marks Recovery:** If one internal/CA test went poorly, talk to your subject faculty or Class Mentor early about improvement assignments and lab/viva marks.\n• **Check Your Attendance Buffer:** Ensure your attendance stays at **75%+** (or keep medical proof ready if 65%–74%) so you have zero last-minute exam form issues.\n\nSelect your semester on the left and ask me for your **subject syllabus** or **CGPA/backlog rules** so we can plan step by step!"
+      ]
+    },
+    {
+      "tag": "conversational_smalltalk",
+      "category": "General",
+      "patterns": [
+        "how are you",
+        "how is it going",
+        "you are very helpful",
+        "nice talking to you",
+        "that was very clear",
+        "ok got it thanks"
+      ],
+      "responses": [
+        "I'm doing great and ready to help! What would you like to explore next—your semester syllabus, exam eligibility, campus directions, or an uploaded PDF?",
+        "Glad that helped! Feel free to ask follow-up questions anytime or upload a college circular/syllabus PDF to discuss it together."
+      ]
     }
   ]
 }

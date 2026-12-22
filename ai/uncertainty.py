@@ -1,10 +1,25 @@
-"""Module V: Uncertainty Handling via Fuzzy Logic Membership & Confidence Thresholds."""
+"""Module V: Uncertainty Handling via Fuzzy Logic Membership, OOD Guards & Confidence Thresholds."""
 
 from __future__ import annotations
 
 import re
 from difflib import SequenceMatcher
 from typing import Any
+
+GENERIC_WORDS = {
+    "a", "an", "the", "is", "am", "are", "was", "were", "be", "my", "me", "i",
+    "you", "your", "not", "no", "yes", "to", "of", "in", "on", "for", "with",
+    "and", "or", "good", "bad", "very", "too", "so", "please", "can", "do",
+    "what", "how", "who", "when", "where", "which", "this", "that", "it",
+    "today", "yesterday", "tomorrow", "really", "just", "having", "get", "got",
+}
+
+GREETING_BLOCKER_WORDS = {
+    "not", "no", "bad", "sick", "unwell", "health", "fever", "pain", "ill",
+    "doctor", "medical", "stress", "stressed", "problem", "issue", "help",
+    "failed", "fail", "backlog", "syllabus", "exam", "fee", "fees", "route",
+    "library", "hostel", "wifi", "scholarship", "internship", "leave", "attendance",
+}
 
 
 def normalize_text(text: str) -> str:
@@ -15,7 +30,8 @@ def normalize_text(text: str) -> str:
 def fuzzy_membership(query: str, pattern: str) -> float:
     """
     Compute a fuzzy set membership score in [0.0, 1.0].
-    Blends sequence similarity (handles typos) with token Jaccard overlap.
+    Blends sequence similarity (handles typos) with content-word matching so shared
+    stopwords like 'my', 'is', or 'good' alone do not inflate unrelated scores.
     """
     q_norm = normalize_text(query)
     p_norm = normalize_text(pattern)
@@ -26,7 +42,6 @@ def fuzzy_membership(query: str, pattern: str) -> float:
     q_tokens = set(q_norm.split())
     p_tokens = set(p_norm.split())
 
-    # Also compute best per-token fuzzy match so single typos like 'fess' -> 'fees' still score well
     if q_tokens and p_tokens:
         token_scores = [
             max(SequenceMatcher(None, qt, pt).ratio() for pt in p_tokens)
@@ -36,7 +51,21 @@ def fuzzy_membership(query: str, pattern: str) -> float:
     else:
         avg_token_match = 0.0
 
-    return round(0.45 * seq_score + 0.55 * avg_token_match, 4)
+    score = 0.45 * seq_score + 0.55 * avg_token_match
+
+    # Content-token sanity check for multi-word queries
+    q_content = [t for t in q_tokens if t not in GENERIC_WORDS]
+    p_content = [t for t in p_tokens if t not in GENERIC_WORDS]
+    if len(q_tokens) >= 3 and q_content and p_content:
+        max_content_sim = max(
+            SequenceMatcher(None, qc, pc).ratio()
+            for qc in q_content
+            for pc in p_content
+        )
+        if max_content_sim < 0.65:
+            score *= 0.45
+
+    return round(score, 4)
 
 
 def best_fuzzy_intent(query: str, intents: list[dict[str, Any]]) -> tuple[str, float, str]:
@@ -60,15 +89,16 @@ def best_fuzzy_intent(query: str, intents: list[dict[str, Any]]) -> tuple[str, f
 def decide_with_uncertainty(
     nn_ranked: list[tuple[str, float]],
     fuzzy_best: tuple[str, float, str],
+    raw_query: str = "",
+    intent_patterns: list[str] | None = None,
 ) -> dict[str, Any]:
     """
-    Combine Neural Network posterior probabilities (Module IV) with Fuzzy Logic
+    Combine OOD-calibrated Neural Network probabilities (Module IV) with Fuzzy Logic
     membership (Module V) and apply 3-tier uncertainty thresholding.
     """
     nn_top_intent, nn_top_prob = nn_ranked[0] if nn_ranked else ("", 0.0)
     fuzzy_intent, fuzzy_score, matched_pattern = fuzzy_best
 
-    # Build combined confidence across candidate intents
     nn_map = dict(nn_ranked)
     candidates: list[tuple[str, float]] = []
     all_tags = set(nn_map.keys()) | ({fuzzy_intent} if fuzzy_intent else set())
@@ -76,21 +106,48 @@ def decide_with_uncertainty(
     for tag in all_tags:
         p_nn = nn_map.get(tag, 0.0)
         mu_fuzzy = fuzzy_score if tag == fuzzy_intent else 0.0
-        # Weighted belief fusion (NN carries primary semantic weight; fuzzy rescues typos)
         combined = 0.65 * p_nn + 0.35 * mu_fuzzy
         candidates.append((tag, round(combined, 4)))
 
     candidates.sort(key=lambda x: x[1], reverse=True)
     chosen_intent, combined_conf = candidates[0] if candidates else ("", 0.0)
 
-    # Strong exact/near-exact fuzzy rescue when NN is uncertain on short typo queries
     if fuzzy_score >= 0.85 and combined_conf < 0.65:
         chosen_intent = fuzzy_intent
         combined_conf = round(max(combined_conf, 0.72), 4)
 
-    # If the Neural Network saw zero vocabulary tokens AND fuzzy match is weak, mark unknown
     if nn_top_prob == 0.0 and fuzzy_score < 0.68:
         combined_conf = round(fuzzy_score * 0.45, 4)
+
+    # Content-word sanity check: prevent generic filler words ('my', 'is', 'not', 'good', 'today')
+    # from making unrelated sentences pass as 'confident'
+    q_tokens = set(normalize_text(raw_query).split())
+    q_content = [t for t in q_tokens if t not in GENERIC_WORDS and len(t) >= 3]
+    if intent_patterns and len(q_tokens) >= 4 and q_content and combined_conf >= 0.34:
+        pat_tokens = {
+            pt
+            for p in intent_patterns
+            for pt in normalize_text(p).split()
+            if pt not in GENERIC_WORDS and len(pt) >= 3
+        }
+        if pat_tokens:
+            best_content_sim = max(
+                SequenceMatcher(None, qc, pt).ratio()
+                for qc in q_content
+                for pt in pat_tokens
+            )
+            if best_content_sim < 0.72 and fuzzy_score < 0.60:
+                combined_conf = round(combined_conf * 0.42, 4)
+
+    # Prevent 'greeting' / 'goodbye' from hijacking longer problem/health/academic sentences
+    if chosen_intent in ("greeting", "goodbye") and len(q_tokens) >= 4:
+        if (q_tokens & GREETING_BLOCKER_WORDS) or fuzzy_intent not in ("greeting", "goodbye"):
+            # Pick next best non-greeting candidate if reasonably strong, else demote to unknown
+            alt = next(((t, s) for t, s in candidates if t not in ("greeting", "goodbye")), ("", 0.0))
+            if alt[1] >= 0.36:
+                chosen_intent, combined_conf = alt
+            else:
+                combined_conf = round(min(combined_conf, 0.25), 4)
 
     if combined_conf >= 0.58:
         tier = "confident"
@@ -103,10 +160,10 @@ def decide_with_uncertainty(
         "chosen_intent": chosen_intent,
         "confidence": combined_conf,
         "decision_tier": tier,
-        "top_candidates": candidates[:3],
         "nn_top_intent": nn_top_intent,
         "nn_confidence": round(nn_top_prob, 4),
         "fuzzy_intent": fuzzy_intent,
         "fuzzy_score": round(fuzzy_score, 4),
         "fuzzy_matched_pattern": matched_pattern,
+        "top_candidates": candidates[:3],
     }

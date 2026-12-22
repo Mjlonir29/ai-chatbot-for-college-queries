@@ -28,6 +28,26 @@ FOLLOW_UP_MAP: dict[str, list[str]] = {
     "attendance_eligibility_check": ["What if I have a medical certificate?", "What if my semester fees are due?", "Show latest exam notices"],
     "grading_cgpa_sgpa": ["What happens if I have a backlog?", "What are the exam rules and minimum attendance?", "What scholarships are available?"],
     "notice_board": ["What are the exam rules and minimum attendance?", "How to reach the Examination Cell?", "Tell me about fee structure and payment"],
+    "leave_medical_application": [
+        "My attendance is 68% with medical certificate",
+        "Where is the Medical Room / Admin Block?",
+        "How to contact my department HOD or mentor?",
+    ],
+    "study_exam_stress_support": [
+        "Show my semester syllabus",
+        "How is SGPA and CGPA calculated?",
+        "What happens if I have a backlog?",
+    ],
+    "canteen_medical_sports": [
+        "How to reach the cafeteria from main gate?",
+        "How to apply for medical leave?",
+        "Show latest college notices",
+    ],
+    "conversational_smalltalk": [
+        "Show Sem 5 subjects",
+        "How to reach AI Lab from Main Gate?",
+        "Check eligibility for 72% attendance",
+    ],
     "local_document_rag": ["Summarize the key points from the document", "What rules or dates are mentioned?", "Show latest college notices"],
 }
 
@@ -303,6 +323,50 @@ class CampusAgent:
     def _build_follow_ups(self, intent_tag: str) -> list[str]:
         return FOLLOW_UP_MAP.get(intent_tag, DEFAULT_FOLLOW_UPS)[:3]
 
+    @staticmethod
+    def _compose_dynamic_reply(
+        base_reply: str,
+        chosen_tag: str,
+        active_sem: str | None,
+        context_used: bool,
+    ) -> str:
+        """Add natural, context-aware offline conversational polish without external APIs."""
+        out = base_reply.strip()
+        if active_sem and chosen_tag in (
+            "exam_rules",
+            "grading_cgpa_sgpa",
+            "backlog_supplementary",
+            "study_exam_stress_support",
+        ):
+            out += f"\n\n*Context Note ({active_sem}):* Ask **\"show {active_sem} syllabus\"** anytime if you want your semester subjects right here."
+        elif context_used and active_sem and chosen_tag.startswith("sem"):
+            out = f"*Continuing for **{active_sem}**:*\n\n{out}"
+        return out
+
+    @staticmethod
+    def _compose_unknown_reply(query: str, suggestions_hint: list[tuple[str, float]]) -> str:
+        """Generate a helpful, non-repetitive offline response when confidence is low."""
+        words = [
+            w for w in re.findall(r"[a-zA-Z]{3,}", query.lower())
+            if w not in {"the", "and", "for", "with", "that", "this", "from", "not", "are", "you", "can", "how", "what"}
+        ]
+        topic_hint = ", ".join(f"**{w}**" for w in words[:4]) if words else "that question"
+        near_topics = [
+            t.replace("_", " ").title()
+            for t, s in suggestions_hint[:2]
+            if t not in ("greeting", "goodbye") and s > 0.12
+        ]
+        near_line = (
+            f"\n• Closest topics I know: **{', '.join(near_topics)}** (or use **👎 Improve** below to teach me!)."
+            if near_topics
+            else "\n• Use **👎 Improve → Teach AI** below to map this to a college topic so I learn it automatically!"
+        )
+        return (
+            f"I picked up {topic_hint}, which goes slightly beyond my verified Brainware training phrases right now.\n\n"
+            f"• I've logged this question for **CSE Faculty** review.{near_line}\n"
+            f"• Tip: If you have a syllabus, circular, or note PDF, click **📎 PDF** to upload it and I'll read and answer directly from it offline!"
+        )
+
     def respond(
         self,
         raw_query: str,
@@ -462,7 +526,13 @@ class CampusAgent:
 
         nn_ranked = self.classifier.predict(effective_query)
         fuzzy_best = best_fuzzy_intent(effective_query, intents_snapshot)
-        decision = decide_with_uncertainty(nn_ranked, fuzzy_best)
+        top_patterns = intent_map_snapshot.get(nn_ranked[0][0], {}).get("patterns", []) if nn_ranked else []
+        decision = decide_with_uncertainty(
+            nn_ranked,
+            fuzzy_best,
+            raw_query=effective_query,
+            intent_patterns=top_patterns,
+        )
 
         chosen_tag = decision["chosen_intent"]
         tier = decision["decision_tier"]
@@ -506,7 +576,8 @@ class CampusAgent:
 
         if tier == "confident" and chosen_tag in intent_map_snapshot:
             intent_obj = intent_map_snapshot[chosen_tag]
-            reply = random.choice(intent_obj["responses"])
+            raw_choice = random.choice(intent_obj["responses"])
+            reply = self._compose_dynamic_reply(raw_choice, chosen_tag, active_sem, context_used)
             module_used = "TensorFlow MLP + Fuzzy Match"
             strong_citations = [m for m in rag_matches if m["score"] >= 0.34]
             updated_ctx = db.update_chat_session(
@@ -576,10 +647,7 @@ class CampusAgent:
         updated_ctx = db.update_chat_session(session_id, semester=active_sem)
         db.log_query(query, chosen_tag, conf, "unknown", module_used)
         return {
-            "reply": (
-                "I don't have a confident answer for that yet, so I've **saved your question for the CSE Faculty / Admin** "
-                "to review and add to my Knowledge Base. You can also upload a college PDF/circular in the chat box so I can read it locally!"
-            ),
+            "reply": self._compose_unknown_reply(query, decision["top_candidates"]),
             "intent": "unknown",
             "original_query": query,
             "confidence": conf,
