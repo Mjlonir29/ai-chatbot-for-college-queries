@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import secrets
 import time
@@ -9,12 +10,12 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Request
-from fastapi.responses import FileResponse
+from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from ai.agent import CampusAgent
+from ai.agent import AUTO_RETRAIN_THRESHOLD, CampusAgent
 from data import db
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -52,6 +53,20 @@ async def add_security_headers(request: Request, call_next):
 # --- Request Schemas ---
 class ChatRequest(BaseModel):
     message: str = Field(..., min_length=1, max_length=500)
+    session_id: str = Field(default="default", min_length=1, max_length=80)
+    semester: str | None = Field(default=None, max_length=24)
+
+
+class FeedbackRequest(BaseModel):
+    session_id: str = Field(default="default", min_length=1, max_length=80)
+    query: str = Field(..., min_length=1, max_length=500)
+    intent: str | None = Field(default=None, max_length=60)
+    feedback_type: str = Field(..., pattern="^(up|down|disambiguation|correction)$")
+    corrected_intent: str | None = Field(default=None, max_length=60)
+
+
+class ResetSessionRequest(BaseModel):
+    session_id: str = Field(default="default", min_length=1, max_length=80)
 
 
 class EligibilityRequest(BaseModel):
@@ -143,7 +158,17 @@ def get_info() -> dict[str, Any]:
     return {
         "college_name": agent.college_name,
         "model_metrics": agent.classifier.last_metrics,
+        "learning_status": agent._learning_snapshot(),
         "locations": agent.navigator.list_locations(),
+        "map_snapshot": agent.navigator.get_map_snapshot(),
+        "intent_topics": [
+            {
+                "tag": i["tag"],
+                "label": i["tag"].replace("_", " ").title(),
+                "category": i.get("category", "General"),
+            }
+            for i in agent.intents
+        ],
         "notices_count": len(notices),
         "notices": notices[:5],
     }
@@ -151,7 +176,91 @@ def get_info() -> dict[str, Any]:
 
 @app.post("/api/chat")
 def chat(req: ChatRequest) -> dict[str, Any]:
-    return agent.respond(req.message)
+    return agent.respond(req.message, session_id=req.session_id, semester=req.semester)
+
+
+@app.post("/api/chat/stream")
+def chat_stream(req: ChatRequest) -> StreamingResponse:
+    def event_stream():
+        def emit(event: str, payload: dict[str, Any]) -> str:
+            return f"event: {event}\ndata: {json.dumps(payload, ensure_ascii=False)}\n\n"
+
+        yield emit("status", {"step": "Checking conversation context & rules..."})
+        result = agent.respond(req.message, session_id=req.session_id, semester=req.semester)
+        yield emit("status", {"step": f"Engine: {result.get('module_used', 'CampusAssist AI')}"})
+
+        reply_text = result.get("reply", "")
+        tokens = reply_text.split(" ")
+        chunk_size = 3
+        for idx in range(0, len(tokens), chunk_size):
+            piece = " ".join(tokens[idx : idx + chunk_size])
+            if idx + chunk_size < len(tokens):
+                piece += " "
+            yield emit("delta", {"text": piece})
+            time.sleep(0.014)
+
+        yield emit("done", result)
+
+    return StreamingResponse(
+        event_stream(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
+
+
+@app.post("/api/chat/reset")
+def reset_chat(req: ResetSessionRequest) -> dict[str, bool]:
+    db.reset_chat_session(req.session_id)
+    return {"ok": True}
+
+
+@app.post("/api/feedback")
+def submit_feedback(req: FeedbackRequest) -> dict[str, Any]:
+    return agent.record_feedback_and_maybe_retrain(
+        session_id=req.session_id,
+        query=req.query,
+        predicted_intent=req.intent,
+        feedback_type=req.feedback_type,
+        corrected_intent=req.corrected_intent,
+    )
+
+
+@app.get("/api/learning/status")
+def learning_status() -> dict[str, Any]:
+    summary = db.get_learning_summary(threshold=AUTO_RETRAIN_THRESHOLD)
+    summary["is_retraining"] = agent.is_retraining
+    summary["model_metrics"] = agent.classifier.last_metrics
+    return summary
+
+
+@app.post("/api/docs/upload")
+async def upload_student_doc(
+    session_id: str = Form(default="default"),
+    file: UploadFile = File(...),
+) -> dict[str, Any]:
+    raw_bytes = await file.read()
+    try:
+        doc = agent.rag.ingest_upload(
+            filename=file.filename or "document.txt",
+            raw_bytes=raw_bytes,
+            scope="session",
+            session_id=session_id,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return {"ok": True, "document": doc}
+
+
+@app.get("/api/docs")
+def get_docs(session_id: str = "default") -> dict[str, Any]:
+    return {"documents": db.list_documents(session_id=session_id, include_official=True)}
+
+
+@app.delete("/api/docs/{doc_id}")
+def remove_student_doc(doc_id: int, session_id: str = "default") -> dict[str, bool]:
+    if not db.delete_document(doc_id, session_id=session_id, is_admin=False):
+        raise HTTPException(status_code=404, detail="Session document not found or cannot be deleted.")
+    return {"ok": True}
 
 
 @app.post("/api/tools/eligibility")
@@ -220,6 +329,8 @@ def admin_logout(authorization: str | None = Header(default=None)) -> dict[str, 
 
 @app.get("/api/admin/overview")
 def admin_overview(user: dict[str, str] = Depends(require_admin)) -> dict[str, Any]:
+    learning = db.get_learning_summary(threshold=AUTO_RETRAIN_THRESHOLD)
+    learning["is_retraining"] = agent.is_retraining
     return {
         "user": user,
         "college_name": agent.college_name,
@@ -228,6 +339,51 @@ def admin_overview(user: dict[str, str] = Depends(require_admin)) -> dict[str, A
         "intents_count": len(agent.intents),
         "notices": db.list_notices(),
         "unanswered": db.list_unanswered("pending"),
+        "learning": learning,
+        "documents": db.list_documents(session_id=None, include_official=True),
+    }
+
+
+@app.post("/api/admin/docs/upload")
+async def admin_upload_doc(
+    file: UploadFile = File(...),
+    _: dict[str, str] = Depends(require_admin),
+) -> dict[str, Any]:
+    raw_bytes = await file.read()
+    try:
+        doc = agent.rag.ingest_upload(
+            filename=file.filename or "official_doc.txt",
+            raw_bytes=raw_bytes,
+            scope="official",
+            session_id="official",
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return {"ok": True, "document": doc}
+
+
+@app.delete("/api/admin/docs/{doc_id}")
+def admin_delete_doc(doc_id: int, _: dict[str, str] = Depends(require_admin)) -> dict[str, bool]:
+    if not db.delete_document(doc_id, is_admin=True):
+        raise HTTPException(status_code=404, detail="Document not found.")
+    return {"ok": True}
+
+
+@app.get("/api/admin/learning")
+def admin_learning_status(_: dict[str, str] = Depends(require_admin)) -> dict[str, Any]:
+    summary = db.get_learning_summary(threshold=AUTO_RETRAIN_THRESHOLD)
+    summary["is_retraining"] = agent.is_retraining
+    summary["model_metrics"] = agent.classifier.last_metrics
+    return summary
+
+
+@app.get("/api/admin/export")
+def admin_export_knowledge(_: dict[str, str] = Depends(require_admin)) -> dict[str, Any]:
+    return {
+        "college_name": agent.college_name,
+        "exported_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "learning_summary": db.get_learning_summary(threshold=AUTO_RETRAIN_THRESHOLD),
+        "intents": agent.intents,
     }
 
 
@@ -279,7 +435,18 @@ def admin_delete_intent(tag: str, _: dict[str, str] = Depends(require_admin)) ->
 @app.post("/api/admin/retrain")
 def admin_retrain(_: dict[str, str] = Depends(require_admin)) -> dict[str, Any]:
     metrics = agent.reload_knowledge_base(retrain=True)
-    return {"ok": True, "model_metrics": metrics}
+    db.log_model_version(
+        version_label=db.get_next_version_label(),
+        num_intents=int(metrics.get("num_intents", len(agent.intents))),
+        num_samples=int(metrics.get("num_samples", 0)),
+        train_accuracy=float(metrics.get("train_accuracy", 0.0)),
+        val_accuracy=float(metrics.get("val_accuracy", metrics.get("train_accuracy", 0.0))),
+        previous_val_accuracy=float(metrics.get("val_accuracy", 0.0)),
+        new_samples_added=0,
+        status="promoted",
+        notes="Manual faculty retrain from Admin Portal.",
+    )
+    return {"ok": True, "model_metrics": metrics, "learning_status": agent._learning_snapshot()}
 
 
 @app.post("/api/admin/notices")

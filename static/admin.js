@@ -120,6 +120,8 @@ async function loadOverview() {
   renderIntents(cachedIntents);
   renderNotices(ov.notices || []);
   renderAnalytics(analytics);
+  renderLearning(ov.learning || {});
+  renderAdminDocs(ov.documents || []);
 }
 
 function renderUnanswered(items) {
@@ -326,6 +328,106 @@ function renderAnalytics(analytics) {
     )
     .join("");
 }
+
+function renderLearning(learning) {
+  const sumBox = document.getElementById("learning-summary-box");
+  if (!sumBox) return;
+  const pend = learning.pending_count ?? 0;
+  const thr = learning.threshold ?? 5;
+  sumBox.innerHTML = `
+    <span class="badge badge-blue">Active Version: ${escapeHtml(learning.active_version || "v1.0")}</span>
+    <span class="badge badge-warn">Buffer: ${pend} / ${thr} verified signals</span>
+    <span class="badge badge-green">Total Promoted Signals: ${learning.total_promoted_samples ?? 0}</span>
+    <span class="badge badge-teal">Feedback Events: ${learning.total_feedback_events ?? 0}</span>
+  `;
+
+  const bufEl = document.getElementById("learning-buffer-list");
+  const samples = learning.pending_samples || [];
+  bufEl.innerHTML = samples.length
+    ? samples
+        .map(
+          (s) => `<span class="badge badge-blue" style="margin:3px;">"${escapeHtml(s.query)}" → ${escapeHtml(s.confirmed_intent)} (${escapeHtml(s.source)})</span>`
+        )
+        .join("")
+    : `<p style="font-size:12px;color:#64748b;">Buffer empty — collects student thumbs-up, disambiguation clicks, and corrections automatically.</p>`;
+
+  const verBody = document.getElementById("versions-tbody");
+  verBody.innerHTML = (learning.versions || [])
+    .map(
+      (v) => `
+      <tr>
+        <td><strong>${escapeHtml(v.version_label)}</strong></td>
+        <td><span class="badge ${v.status === "rejected" ? "badge-red" : "badge-green"}">${escapeHtml(v.status)}</span></td>
+        <td>${v.num_samples} (+${v.new_samples_added})</td>
+        <td>${v.train_accuracy}%</td>
+        <td>${v.val_accuracy}%</td>
+        <td style="font-size:12px;">${escapeHtml(v.notes)}</td>
+        <td>${escapeHtml(v.created_at)}</td>
+      </tr>`
+    )
+    .join("");
+}
+
+function renderAdminDocs(docs) {
+  const box = document.getElementById("admin-docs-list");
+  if (!box) return;
+  const official = docs.filter((d) => d.scope === "official");
+  if (!official.length) {
+    box.innerHTML = `<p style="font-size:13px;color:#64748b;">No official documents uploaded yet.</p>`;
+    return;
+  }
+  box.innerHTML = official
+    .map(
+      (d) => `
+      <div class="notice-mini" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <div class="cat">${escapeHtml(d.created_at)} • ${d.page_count} page(s) • ${d.chunk_count} chunks</div>
+          <div class="title">${escapeHtml(d.filename)}</div>
+        </div>
+        <button class="btn btn-sm btn-danger del-admin-doc-btn" data-id="${d.id}" type="button">Delete</button>
+      </div>`
+    )
+    .join("");
+
+  box.querySelectorAll(".del-admin-doc-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      await apiFetch(`/api/admin/docs/${btn.dataset.id}`, { method: "DELETE" });
+      await loadOverview();
+    });
+  });
+}
+
+document.getElementById("admin-doc-form")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fileEl = document.getElementById("admin-doc-file");
+  if (!fileEl.files || !fileEl.files[0]) return;
+  const fd = new FormData();
+  fd.append("file", fileEl.files[0]);
+  const res = await fetch("/api/admin/docs/upload", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${authToken}` },
+    body: fd,
+  });
+  if (!res.ok) {
+    const err = await res.json();
+    alert(err.detail || "Upload failed");
+    return;
+  }
+  fileEl.value = "";
+  await loadOverview();
+});
+
+document.getElementById("export-kb-btn")?.addEventListener("click", async () => {
+  const res = await apiFetch("/api/admin/export");
+  const data = await res.json();
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `campusassist_learned_kb_${Date.now()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
 
 if (authToken) {
   showDashboard();

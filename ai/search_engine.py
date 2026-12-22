@@ -18,6 +18,7 @@ class CampusNavigator:
         with open(graph_path, "r", encoding="utf-8") as f:
             data = json.load(f)
         self.nodes: dict[str, dict[str, Any]] = data["nodes"]
+        self.raw_edges: list[dict[str, Any]] = data["edges"]
         self.adj: dict[str, list[dict[str, Any]]] = {nid: [] for nid in self.nodes}
         for edge in data["edges"]:
             u, v, d, note = edge["from"], edge["to"], edge["distance"], edge["instruction"]
@@ -42,7 +43,7 @@ class CampusNavigator:
                 "algorithm": "A* Search",
                 "start": start,
                 "goal": goal,
-                "path": [{"id": start, "name": node["name"], "floor": node["floor"]}],
+                "path": [{"id": start, "name": node["name"], "floor": node["floor"], "x": node["x"], "y": node["y"]}],
                 "steps": [f"You are already at {node['name']} ({node['floor']})."],
                 "total_distance_m": 0,
                 "estimated_walk_min": 0,
@@ -97,7 +98,13 @@ class CampusNavigator:
             "start": start,
             "goal": goal,
             "path": [
-                {"id": nid, "name": self.nodes[nid]["name"], "floor": self.nodes[nid]["floor"]}
+                {
+                    "id": nid,
+                    "name": self.nodes[nid]["name"],
+                    "floor": self.nodes[nid]["floor"],
+                    "x": self.nodes[nid]["x"],
+                    "y": self.nodes[nid]["y"],
+                }
                 for nid in path_ids
             ],
             "steps": steps,
@@ -124,7 +131,7 @@ class CampusNavigator:
                     queue.append(nxt)
         return explored
 
-    def extract_locations(self, query: str) -> tuple[str | None, str | None]:
+    def extract_locations(self, query: str, default_start: str | None = None) -> tuple[str | None, str | None]:
         """Detect (start, goal) campus nodes mentioned in a natural-language query."""
         q = query.lower()
         # Sort aliases longest-first so 'main gate' matches before 'gate'
@@ -162,9 +169,21 @@ class CampusNavigator:
             return found[0][1], found[1][1]
 
         if len(found) == 1:
-            return "main_gate", found[0][1]
+            return (default_start or "main_gate"), found[0][1]
 
         return None, None
+
+    def get_map_snapshot(self) -> dict[str, Any]:
+        return {
+            "nodes": [
+                {"id": nid, "name": info["name"], "floor": info["floor"], "x": info["x"], "y": info["y"]}
+                for nid, info in self.nodes.items()
+            ],
+            "edges": [
+                {"from": e["from"], "to": e["to"], "distance": e["distance"]}
+                for e in self.raw_edges
+            ],
+        }
 
     def list_locations(self) -> list[dict[str, str]]:
         return [

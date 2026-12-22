@@ -4,3 +4,4 @@ tensorflow-cpu>=2.16.0,<2.22.0
 scikit-learn>=1.4.0
 numpy>=1.26.0
 python-multipart>=0.0.9
+pypdf>=4.0.0

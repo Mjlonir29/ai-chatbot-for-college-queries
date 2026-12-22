@@ -71,6 +71,8 @@
 
     <div class="tabs">
       <button class="tab-btn active" data-tab="unanswered">Unanswered Inbox ("Teach Bot")</button>
+      <button class="tab-btn" data-tab="learning">Self-Learning AI Monitor</button>
+      <button class="tab-btn" data-tab="documents">Official PDFs (RAG)</button>
       <button class="tab-btn" data-tab="intents">FAQ Knowledge Base</button>
       <button class="tab-btn" data-tab="notices">Notice Board</button>
       <button class="tab-btn" data-tab="analytics">Analytics & Logs</button>
@@ -163,7 +165,53 @@
       <div id="admin-notices-list"></div>
     </section>
 
-    <!-- Tab 4: Analytics -->
+    <!-- Tab 4: Self-Learning Monitor -->
+    <section class="card tab-pane" id="tab-learning" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+        <div>
+          <h3>Autonomous Self-Learning & Accuracy Guard</h3>
+          <p style="font-size:13px;color:#475569;">
+            Automatically retrains the TensorFlow MLP in the background every 5 verified signals (thumbs up, corrections, or disambiguation clicks) and promotes only if validation accuracy holds.
+          </p>
+        </div>
+        <button class="btn btn-accent" id="export-kb-btn" type="button">Export Learned Knowledge JSON</button>
+      </div>
+      <div id="learning-summary-box" style="margin-bottom:14px;"></div>
+      <h4 style="margin-bottom:6px;">Pending Verified Buffer</h4>
+      <div id="learning-buffer-list" style="margin-bottom:16px;"></div>
+      <h4 style="margin-bottom:6px;">Model Version History</h4>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Version</th>
+              <th>Status</th>
+              <th>Samples</th>
+              <th>Train Acc</th>
+              <th>Val Acc</th>
+              <th>Guard Notes</th>
+              <th>Timestamp</th>
+            </tr>
+          </thead>
+          <tbody id="versions-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab 5: Official PDFs & Docs -->
+    <section class="card tab-pane" id="tab-documents" style="display:none;">
+      <h3 style="margin-bottom:6px;">Official College Documents (Local RAG)</h3>
+      <p style="font-size:13px;color:#475569;margin-bottom:12px;">
+        Upload official syllabi, academic calendars, fee circulars, or rulebooks (`.pdf`, `.txt`, `.md`). All students can query these documents instantly with citations.
+      </p>
+      <form id="admin-doc-form" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;">
+        <input class="form-control" id="admin-doc-file" type="file" accept=".pdf,.txt,.md,.csv" style="max-width:340px;" required />
+        <button class="btn btn-primary" type="submit">Upload & Index Official Document</button>
+      </form>
+      <div id="admin-docs-list"></div>
+    </section>
+
+    <!-- Tab 6: Analytics -->
     <section class="card tab-pane" id="tab-analytics" style="display:none;">
       <h3 style="margin-bottom:10px;">Top Student Topics & Recent Logs</h3>
       <div id="top-intents-box" style="margin-bottom:16px;"></div>

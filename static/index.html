@@ -42,7 +42,7 @@
             <path d="M2 6 Q 65 1, 130 6 T 258 5" />
           </svg>
         </div>
-        <div class="brand-sub">Smart Campus Assistant • Admissions, Academics, Navigation & Helpdesk</div>
+        <div class="brand-sub">Self-Learning College AI • Multi-Turn Chat, Local PDF RAG & Campus Tools</div>
       </div>
     </div>
 
@@ -60,10 +60,37 @@
     <!-- Left Sidebar -->
     <aside class="panel">
       <div class="panel-header">
-        <span>Sketchbook Tools</span>
-        <span class="badge badge-warn">Tools</span>
+        <span>Notebook Workspace</span>
+        <button class="btn btn-sm btn-accent" id="new-chat-btn" type="button">+ New Chat</button>
       </div>
       <div class="panel-body">
+        <div class="section-label">Discussion Threads</div>
+        <div class="thread-controls">
+          <input class="form-control" id="thread-search" type="text" placeholder="Filter chats..." style="padding:5px 9px;font-size:12px;" />
+        </div>
+        <div class="thread-list" id="thread-list"></div>
+
+        <div class="section-label">My Semester Profile</div>
+        <select class="form-control" id="semester-select" style="margin-bottom:8px;padding:6px 10px;font-size:12px;">
+          <option value="">All Semesters (General)</option>
+          <option value="Sem 1">Semester I (1st Year)</option>
+          <option value="Sem 2">Semester II (1st Year)</option>
+          <option value="Sem 3">Semester III (2nd Year)</option>
+          <option value="Sem 4">Semester IV (2nd Year)</option>
+          <option value="Sem 5">Semester V (3rd Year)</option>
+          <option value="Sem 6">Semester VI (3rd Year)</option>
+          <option value="Sem 7">Semester VII (Final Year)</option>
+          <option value="Sem 8">Semester VIII (Final Year)</option>
+        </select>
+
+        <div class="section-label">Uploaded PDFs & Docs (RAG)</div>
+        <div class="doc-mini-list" id="doc-mini-list">
+          <span style="font-size:11.5px;color:#64748b;">No documents attached yet.</span>
+        </div>
+        <button class="btn btn-sm" id="sidebar-upload-btn" type="button" style="width:100%;justify-content:center;margin-bottom:10px;">
+          + Upload PDF / Notes (Max 5 MB)
+        </button>
+
         <div class="section-label">Interactive AI Tools</div>
         <button class="tool-btn" id="open-eligibility-btn" type="button">
           <strong>Exam Eligibility Checker</strong>
@@ -101,22 +128,36 @@
     <!-- Center Chat Area -->
     <section class="panel">
       <div class="panel-header">
-        <span>Student Notebook Chat</span>
-        <span class="badge badge-green" id="model-badge">AI Model Ready</span>
+        <span id="active-thread-title" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Student Notebook Chat</span>
+        <div class="chat-header-meta">
+          <span class="badge badge-warn" id="learning-pill" title="Self-Learning Buffer (auto-retrains every 5 verified samples)">v1.0 • Learn 0/5</span>
+          <span class="badge badge-green" id="model-badge">MLP Ready</span>
+          <button class="btn btn-sm" id="export-chat-btn" type="button" title="Download this conversation">Export</button>
+        </div>
       </div>
 
       <div class="chat-messages" id="chat-messages"></div>
 
-      <form class="chat-input-bar" id="chat-form">
-        <input
-          id="chat-input"
-          type="text"
-          placeholder="Scribble a question about syllabus, exams, fees, attendance, or directions..."
-          autocomplete="off"
-          required
-        />
-        <button class="btn btn-primary" type="submit">Ask AI</button>
-      </form>
+      <div class="composer-wrap">
+        <div class="composer-attachments" id="composer-attachments"></div>
+        <form class="chat-input-bar" id="chat-form">
+          <input id="doc-file-input" type="file" accept=".pdf,.txt,.md,.csv,.json" style="display:none;" />
+          <button class="btn composer-icon-btn" id="attach-doc-btn" type="button" title="Attach PDF or Notes to ask questions">
+            &#128206; PDF
+          </button>
+          <button class="btn composer-icon-btn" id="voice-btn" type="button" title="Voice Input (Chrome/Edge)">
+            &#127908;
+          </button>
+          <textarea
+            id="chat-input"
+            rows="1"
+            placeholder="Ask about syllabus, PDFs, follow-ups, or directions..."
+            autocomplete="off"
+            required
+          ></textarea>
+          <button class="btn btn-primary" id="send-btn" type="submit">Ask AI</button>
+        </form>
+      </div>
     </section>
 
     <!-- Right AI Inspector Panel -->
@@ -128,7 +169,7 @@
       <div class="panel-body" id="inspector-body">
         <div class="trace-card">
           <h4>Live Reasoning Notebook</h4>
-          <p>Ask any question in the chat. Watch how the AI classifies your query, checks campus rules, or finds routes in real time.</p>
+          <p>Ask any question or upload a PDF. Watch multi-turn memory, A* search, rules, local RAG, and self-training in real time.</p>
         </div>
         <div class="trace-card" id="model-summary-card">
           <h4>TensorFlow Intent Classifier</h4>
